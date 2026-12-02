@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics Standards Coherence Map (v0.5)</title>
+    <!-- D3.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <!-- MathJax Configuration & Library -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' },
+            options: {
+                enableMenu: false
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css?v=8">
+    <style>
+        .node-foreign-wrapper ul ul,
+        .expanded-content ul ul {
+            list-style-type: disc !important;
+            list-style-position: outside !important;
+            padding-left: 1.5rem !important;
+            margin-top: 0.375rem !important;
+            margin-bottom: 0.375rem !important;
+        }
+        .node-foreign-wrapper ul ul > li,
+        .expanded-content ul ul > li {
+            display: list-item !important;
+            list-style-type: disc !important;
+            margin-top: 0.25rem !important;
+            margin-bottom: 0.25rem !important;
+        }
+        .node-foreign-wrapper ul ol,
+        .expanded-content ul ol {
+            list-style-type: decimal !important;
+            list-style-position: outside !important;
+            padding-left: 1.5rem !important;
+            margin-top: 0.375rem !important;
+            margin-bottom: 0.375rem !important;
+        }
+        .node-foreign-wrapper ul ol > li,
+        .expanded-content ul ol > li {
+            display: list-item !important;
+            list-style-type: decimal !important;
+            margin-top: 0.25rem !important;
+            margin-bottom: 0.25rem !important;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen">
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <div class="text-slate-900 font-bold text-lg tracking-tight">Loading Standards...</div>
+        <div id="loading-progress" class="text-slate-400 text-xs font-bold uppercase mt-2 tracking-widest">Fetching Data</div>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip"></div>
+
+    <!-- Header Controls -->
+    <header class="header-controls">
+        <div class="flex items-center gap-2.5 flex-wrap">
+            <div>
+                <h1 class="text-xl font-black text-slate-900 tracking-tight leading-none">Coherence Map</h1>
+                <p class="text-[10px] font-bold text-blue-600 uppercase tracking-wider mt-1">Hawaii Mathematics Standards</p>
+            </div>
+            <button onclick="resetFocus()" class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition uppercase tracking-widest cursor-pointer">
+                Reset View
+            </button>
+            <button id="top25-supports-btn" onclick="toggleTop25View('supports')" title="Top 25 standards that directly support the most other standards" class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition uppercase tracking-widest cursor-pointer inline-flex items-center gap-1.5">
+                <span class="text-amber-500">★</span> Top 25: Direct Support
+            </button>
+            <button id="top25-total-btn" onclick="toggleTop25View('total')" title="Top 25 standards that support the most standards directly and indirectly" class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition uppercase tracking-widest cursor-pointer inline-flex items-center gap-1.5">
+                <span class="text-emerald-500">✦</span> Top 25: Total Impact
+            </button>
+            <button id="top25-prereqs-btn" onclick="toggleTop25View('prereqs')" title="Top 25 standards that require the most standards for support" class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition uppercase tracking-widest cursor-pointer inline-flex items-center gap-1.5">
+                <span class="text-purple-500">◆</span> Top 25: Most Prerequisites
+            </button>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="relative w-full max-w-xs">
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <input type="text" id="search" placeholder="Search code, description, or domain..." 
+                    class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 transition bg-white/50 focus:bg-white shadow-sm">
+            </div>
+            <div id="searchResults"></div>
+        </div>
+    </header>
+
+    <!-- Top 25 Mode Banner -->
+    <div id="top25-banner" class="top25-banner">
+        <span class="text-amber-500 font-bold">★</span>
+        <span><strong>Top 25 Standards</strong> · Sized by number of standards supported · Click any card to inspect</span>
+    </div>
+
+    <!-- Visualization SVG Canvas -->
+    <svg id="viz" class="w-full h-full"></svg>
+
+    <!-- Modular Application Entry Point -->
+    <script type="module" src="js/main.js?v=8"></script>
+</body>
+</html>
