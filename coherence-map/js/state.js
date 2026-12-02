@@ -3,6 +3,8 @@ export const state = {
     links: [],
     simulation: null,
     currentFilter: 'all',
+    top25Mode: null,
+    top25Ids: null,
     width: window.innerWidth,
     height: window.innerHeight,
     svg: null,

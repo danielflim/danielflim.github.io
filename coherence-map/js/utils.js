@@ -1,19 +1,27 @@
-import { IMG_PREFIX, domainMap, gradeOrder, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js';
+import { IMG_PREFIX, domainMap, gradeOrder, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=8';
 
 export function getGradeFromCode(code, gradeStr) {
     if (gradeStr) {
         const s = gradeStr.trim().toLowerCase();
-        if (s.includes('kindergarten') || s === 'k') return 'K';
+        if (s.includes('kindergarten') || s === 'k') return 'Kindergarten';
+        if (s.includes('algebra 1') || s.includes('algebra i') && !s.includes('algebra ii')) return 'Algebra 1';
+        if (s.includes('algebra 2') || s.includes('algebra ii')) return 'Algebra 2';
+        if (s.includes('geometry')) return 'Geometry';
+        if (s.includes('quantitative reasoning') || s === 'qr') return 'Quantitative Reasoning';
         const m = s.match(/\d+/);
-        if (m) return m[0];
-        if (s.includes('hs') || s.includes('high')) return 'HS';
+        if (m) return `Grade ${m[0]}`;
+        if (s.includes('hs') || s.includes('high')) return 'High School';
     }
     if (code) {
         const c = code.trim();
-        if (c.startsWith('K.') || c.startsWith('K-') || c === 'K') return 'K';
+        if (c.startsWith('K.') || c.startsWith('K-') || c === 'K') return 'Kindergarten';
+        if (c.startsWith('A1.') || c.startsWith('A1-')) return 'Algebra 1';
+        if (c.startsWith('A2.') || c.startsWith('A2-')) return 'Algebra 2';
+        if (c.startsWith('G.') || c.startsWith('G-')) return 'Geometry';
+        if (c.startsWith('QR.') || c.startsWith('QR-')) return 'Quantitative Reasoning';
         const m = c.match(/^(\d+)\./);
-        if (m) return m[1];
-        if (c.startsWith('HS.') || c.startsWith('HSA') || c.startsWith('HSF') || c.startsWith('HSG') || c.startsWith('HSS')) return 'HS';
+        if (m) return `Grade ${m[1]}`;
+        if (c.startsWith('HS.') || c.startsWith('HSA') || c.startsWith('HSF') || c.startsWith('HSG') || c.startsWith('HSS')) return 'High School';
     }
     return '?';
 }

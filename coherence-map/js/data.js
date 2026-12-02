@@ -1,5 +1,5 @@
-import { MAPPING_URL, CONTENT_BASE_URL, CONTENT_SHEETS, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js';
-import { getGradeFromCode, inferDomain, fixImagePaths } from './utils.js';
+import { MAPPING_URL, CONTENT_BASE_URL, CONTENT_SHEETS, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=8';
+import { getGradeFromCode, inferDomain, fixImagePaths } from './utils.js?v=8';
 
 export async function loadStandardsData(onProgress) {
     if (onProgress) onProgress("Connecting to Database...");
@@ -103,17 +103,48 @@ export async function loadStandardsData(onProgress) {
     const nodeMap = new Map(nodes.map(n => [n.id, n]));
     const links = [];
 
+    const prereqSets = new Map(nodes.map(n => [n.id, new Set()]));
+    const adjMap = new Map(nodes.map(n => [n.id, new Set()]));
+
     nodes.forEach(node => {
+        const uniqueTargets = new Set();
         node.supports.forEach(destId => {
-            if (nodeMap.has(destId)) {
-                links.push({
-                    source: node,
-                    target: nodeMap.get(destId),
-                    type: 'supports',
-                    topic: node.domain
-                });
+            if (destId !== node.id && nodeMap.has(destId)) {
+                uniqueTargets.add(destId);
             }
         });
+        node.supportCount = uniqueTargets.size;
+        adjMap.set(node.id, uniqueTargets);
+        uniqueTargets.forEach(destId => {
+            prereqSets.get(destId).add(node.id);
+            links.push({
+                source: node,
+                target: nodeMap.get(destId),
+                type: 'supports',
+                topic: node.domain
+            });
+        });
+    });
+
+    nodes.forEach(node => {
+        node.prereqCount = prereqSets.get(node.id).size;
+
+        // Compute total unique downstream standards supported directly or indirectly (cycle-safe BFS)
+        const visited = new Set([node.id]);
+        const queue = [node.id];
+        while (queue.length > 0) {
+            const curr = queue.shift();
+            const nexts = adjMap.get(curr);
+            if (!nexts) continue;
+            nexts.forEach(nxt => {
+                if (!visited.has(nxt)) {
+                    visited.add(nxt);
+                    queue.push(nxt);
+                }
+            });
+        }
+        visited.delete(node.id);
+        node.totalSupportCount = visited.size;
     });
 
     return { nodes, links };

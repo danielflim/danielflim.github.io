@@ -1,19 +1,22 @@
 import { state } from './state.js';
-import { colors, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js';
-import { loadStandardsData } from './data.js';
+import { colors, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=8';
+import { loadStandardsData } from './data.js?v=8';
 import { 
     applyFilter, 
     resetFocus, 
     focusAndAlign, 
+    showTop25Standards,
+    toggleTop25View,
     updateStyles, 
     showTooltip, 
     hideTooltip 
-} from './layout.js';
-import { initSearch } from './search.js';
+} from './layout.js?v=8';
+import { initSearch } from './search.js?v=8';
 
-// Expose focusAndAlign and resetFocus globally on window so inline onclick handlers continue working
+// Expose global handlers so inline onclick attributes continue working
 window.focusAndAlign = focusAndAlign;
 window.resetFocus = resetFocus;
+window.toggleTop25View = toggleTop25View;
 
 async function initApp() {
     const loadingOverlay = document.getElementById('loading-overlay');
@@ -73,6 +76,7 @@ async function initApp() {
             .on("mouseout", hideTooltip)
             .on("click", (event, d) => {
                 event.stopPropagation();
+                if (d.isExpanded) return;
                 focusAndAlign(d.id);
             });
 
@@ -89,7 +93,14 @@ async function initApp() {
 
         const container = state.foreign.append("xhtml:div")
             .attr("class", "node-foreign-wrapper")
-            .style("--grade-color", d => colors[d.grade] || "#94a3b8");
+            .style("--grade-color", d => colors[d.grade] || "#94a3b8")
+            .on("wheel", function(event) {
+                // Prevent D3 SVG zoom when wheel-scrolling inside an expanded card
+                const d = d3.select(this.parentNode.parentNode).datum();
+                if ((d && d.isExpanded) || this.closest('.is-expanded')) {
+                    event.stopPropagation();
+                }
+            });
 
         const inner = container.append("div").attr("class", "node-content-padding");
 
@@ -151,6 +162,8 @@ window.addEventListener('resize', () => {
     const focused = state.nodes.find(n => n.isExpanded);
     if (focused) {
         focusAndAlign(focused.id);
+    } else if (state.top25Mode) {
+        showTop25Standards(state.top25Mode);
     } else if (state.simulation) {
         state.simulation.force("center", d3.forceCenter(state.width / 2, state.height / 2)).alpha(0.3).restart();
     }

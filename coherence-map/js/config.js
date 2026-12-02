@@ -14,14 +14,37 @@ export const CONTENT_SHEETS = [
 export const IMG_PREFIX = "https://storage.googleapis.com/hidoe-math-standards/";
 
 export const colors = { 
-    "K": "#f43f5e", "1": "#8b5cf6", "2": "#0ea5e9",
-    "3": "#10b981", "4": "#f59e0b", "5": "#6366f1",
-    "6": "#475569", "7": "#1e293b", "8": "#0f172a",
-    "HS": "#ec4899"
+    "Kindergarten": "#f43f5e",
+    "Grade 1": "#8b5cf6",
+    "Grade 2": "#0ea5e9",
+    "Grade 3": "#10b981",
+    "Grade 4": "#f59e0b",
+    "Grade 5": "#6366f1",
+    "Grade 6": "#475569",
+    "Grade 7": "#1e293b",
+    "Grade 8": "#0f172a",
+    "Algebra 1": "#ec4899",
+    "Geometry": "#14b8a6",
+    "Algebra 2": "#db2777",
+    "Quantitative Reasoning": "#7c3aed",
+    "High School": "#ec4899"
 };
 
 export const gradeOrder = {
-    "K": 0, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "HS": 9
+    "Kindergarten": 0,
+    "Grade 1": 1,
+    "Grade 2": 2,
+    "Grade 3": 3,
+    "Grade 4": 4,
+    "Grade 5": 5,
+    "Grade 6": 6,
+    "Grade 7": 7,
+    "Grade 8": 8,
+    "Algebra 1": 9,
+    "Geometry": 10,
+    "Algebra 2": 11,
+    "Quantitative Reasoning": 12,
+    "High School": 13
 };
 
 export const domainMap = {

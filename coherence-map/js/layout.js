@@ -1,11 +1,47 @@
 import { state } from './state.js';
-import { colors, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js';
-import { getGradeWeight, getIntersection } from './utils.js';
+import { colors, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=8';
+import { getGradeWeight, getIntersection } from './utils.js?v=8';
+
+function setTop25Chrome(mode) {
+    const supportsBtn = document.getElementById('top25-supports-btn');
+    const totalBtn = document.getElementById('top25-total-btn');
+    const prereqsBtn = document.getElementById('top25-prereqs-btn');
+    const banner = document.getElementById('top25-banner');
+    if (supportsBtn) supportsBtn.classList.toggle('active', mode === 'supports');
+    if (totalBtn) totalBtn.classList.toggle('active', mode === 'total');
+    if (prereqsBtn) prereqsBtn.classList.toggle('active', mode === 'prereqs');
+    if (banner) {
+        banner.classList.toggle('visible', Boolean(mode));
+        if (mode === 'supports') {
+            banner.innerHTML = `<span class="text-amber-500 font-bold">★</span><span><strong>Top 25 Direct Support</strong> · Sized by standards directly supported · Click any card to inspect</span>`;
+        } else if (mode === 'total') {
+            banner.innerHTML = `<span class="text-emerald-500 font-bold">✦</span><span><strong>Top 25 Total Impact</strong> · Sized by standards supported directly &amp; indirectly · Click any card to inspect</span>`;
+        } else if (mode === 'prereqs') {
+            banner.innerHTML = `<span class="text-purple-500 font-bold">◆</span><span><strong>Top 25 Most Prerequisites</strong> · Sized by prerequisite standards required · Click any card to inspect</span>`;
+        }
+    }
+}
+
+function clearTop25Mode() {
+    state.top25Mode = null;
+    state.top25Ids = null;
+    if (state.nodeGroup) {
+        state.nodeGroup.classed('top25-card', false);
+        state.nodeGroup.select('.node-foreign-wrapper').style('--card-scale', null);
+    }
+    setTop25Chrome(null);
+}
 
 export function showTooltip(event, d) {
     const tooltip = d3.select("#tooltip");
+    const supports = d.supportCount || 0;
+    const total = d.totalSupportCount || 0;
+    const prereqs = d.prereqCount || 0;
     tooltip.style("display", "block").html(`
-        <div class="mb-2"><span class="grade-badge" style="background:${colors[d.grade] || '#000'}">${d.grade}</span></div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="grade-badge" style="background:${colors[d.grade] || '#000'}">${d.grade}</span>
+            <span class="text-[10px] font-bold text-slate-500">Direct ${supports} · Total ${total} · Prereqs ${prereqs}</span>
+        </div>
         <div class="font-black text-sm text-slate-900 mb-1">${d.id}</div>
         <div class="text-[10px] text-blue-600 font-semibold mb-1">${d.domain}</div>
         <div class="text-[11px] text-slate-500 leading-relaxed line-clamp-3">${d.description || d.domain || d.id}</div>
@@ -25,6 +61,9 @@ export function updateLinks() {
         if (focused) {
             // Only show direct links between the focused node and its visible 1-level neighbors
             isHidden = (d.source.id !== focused.id && d.target.id !== focused.id);
+        } else if (state.top25Mode && state.top25Ids) {
+            // Show direct support links among the Top 25 standards
+            isHidden = !(state.top25Ids.has(d.source.id) && state.top25Ids.has(d.target.id) && d.source.id !== d.target.id);
         } else if (state.currentFilter !== 'all') {
             isHidden = (d.source.domain !== state.currentFilter || d.target.domain !== state.currentFilter);
         }
@@ -49,7 +88,13 @@ export function updateStyles() {
     updateLinks();
 }
 
-export function animateLayout(duration, focusId = null, tW = DEFAULT_WIDTH, tH = DEFAULT_HEIGHT) {
+let activeAnimFrame = null;
+
+export function animateLayout(duration, focusId = null, tW = DEFAULT_WIDTH, tH = DEFAULT_HEIGHT, customSizes = null) {
+    if (activeAnimFrame !== null) {
+        cancelAnimationFrame(activeAnimFrame);
+        activeAnimFrame = null;
+    }
     const startTime = performance.now();
     const startStates = new Map(state.nodes.map(n => [n.id, { 
         x: n.x, y: n.y, 
@@ -68,7 +113,11 @@ export function animateLayout(duration, focusId = null, tW = DEFAULT_WIDTH, tH =
             n.x = start.x + (n.tx - start.x) * ease;
             n.y = start.y + (n.ty - start.y) * ease;
             
-            if (focusId && n.id === focusId) {
+            if (customSizes && customSizes.has(n.id)) {
+                const targetSize = customSizes.get(n.id);
+                n.displayW = start.w + (targetSize.w - start.w) * ease;
+                n.displayH = start.h + (targetSize.h - start.h) * ease;
+            } else if (focusId && n.id === focusId) {
                 n.displayW = start.w + (tW - start.w) * ease;
                 n.displayH = start.h + (tH - start.h) * ease;
             } else {
@@ -81,12 +130,32 @@ export function animateLayout(duration, focusId = null, tW = DEFAULT_WIDTH, tH =
         updateStyles();
 
         if (progress < 1) {
-            requestAnimationFrame(frame);
-        } else if (window.MathJax) {
-            MathJax.typesetPromise();
+            activeAnimFrame = requestAnimationFrame(frame);
+        } else {
+            activeAnimFrame = null;
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                if (focusId) {
+                    const expandedGroup = state.nodeGroup.filter(d => d.id === focusId);
+                    const expandedNode = expandedGroup.node();
+                    if (expandedNode) {
+                        MathJax.typesetPromise([expandedNode]).then(() => {
+                            const wrapperNode = expandedGroup.select('.node-foreign-wrapper').node();
+                            if (wrapperNode) {
+                                const fullHeight = Math.ceil(wrapperNode.scrollHeight);
+                                const node = state.nodes.find(n => n.id === focusId);
+                                if (node && fullHeight + 30 > node.displayH) {
+                                    adjustExpandedCardHeight(focusId, fullHeight + 40);
+                                }
+                            }
+                        }).catch(err => {
+                            console.warn("MathJax typeset error:", err);
+                        });
+                    }
+                }
+            }
         }
     }
-    requestAnimationFrame(frame);
+    activeAnimFrame = requestAnimationFrame(frame);
 }
 
 export function zoomToFitNodes(targetNodes) {
@@ -215,6 +284,11 @@ export function applyFilter() {
 
 export function resetFocus() {
     if (!state.nodes.length || !state.simulation) return;
+    if (activeAnimFrame !== null) {
+        cancelAnimationFrame(activeAnimFrame);
+        activeAnimFrame = null;
+    }
+    clearTop25Mode();
     state.nodes.forEach(n => {
         n.fx = null; n.fy = null;
         n.isExpanded = false;
@@ -228,6 +302,7 @@ export function resetFocus() {
     `);
 
     state.nodeGroup.classed("dimmed", false).classed("is-expanded", false).classed("hidden-node", false);
+    state.nodeGroup.select(".node-foreign-wrapper").style("width", null).style("height", null);
     state.rects.classed("focused-node", false);
     state.link.classed("dimmed", false).classed("hidden-link", false);
     state.expandedArea.html("");
@@ -236,12 +311,13 @@ export function resetFocus() {
     updateStyles();
 }
 
-export function focusAndAlign(nodeId) {
+export async function focusAndAlign(nodeId) {
     const centerNode = state.nodes.find(n => n.id === nodeId);
     if (!centerNode || !state.simulation) return;
 
     state.simulation.stop();
     hideTooltip();
+    clearTop25Mode();
 
     state.nodes.forEach(n => { n.isExpanded = false; n.fx = n.x; n.fy = n.y; });
     centerNode.isExpanded = true;
@@ -250,16 +326,63 @@ export function focusAndAlign(nodeId) {
     state.rects.classed("focused-node", d => d.id === nodeId);
 
     // Make the enlarged card much larger and prominent
-    const targetWidth = Math.min(Math.max(state.width * 0.52, 650), 920);
+    const targetWidth = Math.min(Math.max(state.width * 0.65, 780), 1050);
     
     let detailHTML = '';
     const section = (title, items) => {
         if (!items || !items.length) return '';
+        const formatItem = (htmlStr) => {
+            if (!htmlStr) return '';
+            let res = htmlStr;
+            // Ensure nested <ul> and <ol> have both Tailwind list classes and inline styles so bullets/numbers always render
+            const ulStyle = 'list-style-type: disc; list-style-position: outside; padding-left: 1.5rem; margin-top: 0.375rem; margin-bottom: 0.375rem;';
+            const olStyle = 'list-style-type: decimal; list-style-position: outside; padding-left: 1.5rem; margin-top: 0.375rem; margin-bottom: 0.375rem;';
+            const liStyle = 'display: list-item; list-style-type: inherit; margin-top: 0.25rem; margin-bottom: 0.25rem;';
+
+            res = res.replace(/<ul\b([^>]*)>/gi, (match, attrs) => {
+                let updated = attrs;
+                if (/class=/i.test(updated)) {
+                    updated = updated.replace(/class=(["'])(.*?)\1/i, 'class=$1$2 list-disc pl-6 my-1.5 space-y-1$1');
+                } else {
+                    updated += ' class="list-disc pl-6 my-1.5 space-y-1"';
+                }
+                if (/style=/i.test(updated)) {
+                    updated = updated.replace(/style=(["'])(.*?)\1/i, `style=$1$2; ${ulStyle}$1`);
+                } else {
+                    updated += ` style="${ulStyle}"`;
+                }
+                return `<ul${updated}>`;
+            });
+            res = res.replace(/<ol\b([^>]*)>/gi, (match, attrs) => {
+                let updated = attrs;
+                if (/class=/i.test(updated)) {
+                    updated = updated.replace(/class=(["'])(.*?)\1/i, 'class=$1$2 list-decimal pl-6 my-1.5 space-y-1$1');
+                } else {
+                    updated += ' class="list-decimal pl-6 my-1.5 space-y-1"';
+                }
+                if (/style=/i.test(updated)) {
+                    updated = updated.replace(/style=(["'])(.*?)\1/i, `style=$1$2; ${olStyle}$1`);
+                } else {
+                    updated += ` style="${olStyle}"`;
+                }
+                return `<ol${updated}>`;
+            });
+            res = res.replace(/<li\b([^>]*)>/gi, (match, attrs) => {
+                let updated = attrs;
+                if (/style=/i.test(updated)) {
+                    updated = updated.replace(/style=(["'])(.*?)\1/i, `style=$1$2; ${liStyle}$1`);
+                } else {
+                    updated += ` style="${liStyle}"`;
+                }
+                return `<li${updated}>`;
+            });
+            return res;
+        };
         return `
-            <div class="mt-6">
+            <div class="mt-4">
                 <b class="text-xs uppercase tracking-wider text-slate-400 font-bold">${title}</b>
-                <ul class="list-disc pl-5 text-sm mt-2 space-y-2 text-slate-600">
-                    ${items.map(i => `<li>${i}</li>`).join('')}
+                <ul class="list-disc pl-5 text-sm mt-1.5 space-y-2 text-slate-600">
+                    ${items.map(i => `<li class="leading-relaxed">${formatItem(i)}</li>`).join('')}
                 </ul>
             </div>
         `;
@@ -335,29 +458,61 @@ export function focusAndAlign(nodeId) {
         `;
     }
     
-    // Accurately measure the expanded card height
-    const measure = d3.select("body").append("div")
-        .attr("class", "node-foreign-wrapper is-expanded")
-        .style("width", targetWidth + "px")
-        .style("position", "absolute")
-        .style("top", "0").style("left", "0")
-        .style("visibility", "hidden")
-        .style("--grade-color", colors[centerNode.grade] || "#94a3b8")
-        .html(`
-            <div class="node-content-padding" style="padding: 20px 24px;">
-                <div class="node-header" style="font-size: 20px; padding-bottom: 8px; margin-bottom: 12px;">
-                    <span>${centerNode.id}</span>
-                    <span class="grade-badge" style="font-size: 11px; padding: 3px 10px;">${centerNode.grade}</span>
-                </div>
-                <div class="node-body-text" style="-webkit-line-clamp:unset; font-size:15px; line-height: 1.6; color: #1e3a8a;">${centerNode.description || centerNode.domain || centerNode.id}</div>
-                <div class="expanded-content" style="display:block; opacity:1;">${detailHTML}</div>
-            </div>
-        `);
-    
-    const measuredHeight = measure.select('.node-content-padding').node().getBoundingClientRect().height;
-    const bottomPadding = Math.min(Math.max(measuredHeight * 0.08, 24), 48);
-    const targetHeight = measuredHeight + bottomPadding;
-    measure.remove();
+    // Assign content directly to the target node
+    state.nodeGroup.filter(d => d.id === nodeId).select(".node-header").html(`
+        <div class="flex items-center gap-2">
+            <span class="text-xl font-black">${centerNode.id}</span>
+            <span class="grade-badge text-xs px-2.5 py-0.5">${centerNode.grade}</span>
+        </div>
+        <button onclick="event.stopPropagation(); resetFocus()" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full w-7 h-7 inline-flex items-center justify-center text-base font-bold transition cursor-pointer" title="Close">✕</button>
+    `);
+
+    state.nodeGroup.filter(d => d.id !== nodeId).select(".node-header").html(d => `
+        <span>${d.id}</span>
+        <span class="grade-badge">${d.grade}</span>
+    `);
+
+    state.nodeGroup.classed("is-expanded", n => n.id === nodeId);
+    state.nodeGroup.select(".node-foreign-wrapper").style("width", null).style("height", null);
+    state.expandedArea.filter(d => d.id === nodeId).html(detailHTML);
+    state.expandedArea.filter(d => d.id !== nodeId).html("");
+
+    const expandedGroup = state.nodeGroup.filter(d => d.id === nodeId);
+    expandedGroup.select("foreignObject").attr("width", targetWidth).attr("height", 3000);
+    expandedGroup.select(".node-foreign-wrapper").style("width", targetWidth + "px").style("height", "auto");
+
+    if (window.MathJax) {
+        if (window.MathJax.startup && window.MathJax.startup.promise) {
+            try {
+                await window.MathJax.startup.promise;
+            } catch (e) {}
+        }
+        if (window.MathJax.typesetPromise) {
+            try {
+                await window.MathJax.typesetPromise([expandedGroup.node()]);
+            } catch (err) {
+                console.warn("MathJax typeset error:", err);
+            }
+        }
+    }
+
+    const wrapperNode = expandedGroup.select('.node-foreign-wrapper').node();
+    const measuredHeight = wrapperNode ? Math.ceil(wrapperNode.scrollHeight || wrapperNode.offsetHeight) : 700;
+    if (wrapperNode) {
+        wrapperNode.style.width = '';
+        wrapperNode.style.height = '';
+    }
+
+    // Determine usable vertical viewport (accounting for the fixed top header)
+    const headerControls = document.querySelector(".header-controls");
+    const headerHeight = headerControls ? headerControls.getBoundingClientRect().height : 64;
+    const visibleTop = headerHeight + 16;
+    const visibleBottom = state.height - 20;
+    const visibleHeight = Math.max(visibleBottom - visibleTop, 450);
+    const targetCenterY = visibleTop + visibleHeight / 2;
+
+    // Full card height with bottom padding so all content shows up completely
+    const targetHeight = measuredHeight + 40;
 
     // ONLY one level of connections to neighbor standards are visible:
     // 1) Prerequisites (nodes directly supporting centerNode) -> Left
@@ -433,30 +588,18 @@ export function focusAndAlign(nodeId) {
         n.fy = n.ty;
     });
 
-    // Update node header with prominent title and close button
-    state.nodeGroup.filter(d => d.id === nodeId).select(".node-header").html(`
-        <div class="flex items-center gap-2">
-            <span class="text-xl font-black">${centerNode.id}</span>
-            <span class="grade-badge text-xs px-2.5 py-0.5">${centerNode.grade}</span>
-        </div>
-        <button onclick="event.stopPropagation(); resetFocus()" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full w-7 h-7 inline-flex items-center justify-center text-base font-bold transition cursor-pointer" title="Close">✕</button>
-    `);
-
-    state.nodeGroup.filter(d => d.id !== nodeId).select(".node-header").html(d => `
-        <span>${d.id}</span>
-        <span class="grade-badge">${d.grade}</span>
-    `);
-
-    state.nodeGroup.classed("is-expanded", n => n.id === nodeId);
-    state.expandedArea.filter(d => d.id === nodeId).html(detailHTML);
-    state.expandedArea.filter(d => d.id !== nodeId).html("");
-
     // Only 1 level of connections to neighbor standards are visible; all others hidden
     state.nodeGroup.classed("hidden-node", n => !visibleIds.has(n.id));
     state.nodeGroup.classed("dimmed", false);
     state.link.classed("dimmed", false);
 
     animateLayout(800, nodeId, targetWidth, targetHeight);
+
+    const expandedWrapper = state.nodeGroup.filter(d => d.id === nodeId).select('.node-foreign-wrapper').node();
+    if (expandedWrapper) {
+        expandedWrapper.scrollTop = 0;
+        expandedWrapper.onwheel = (e) => e.stopPropagation();
+    }
 
     // Compute symmetric viewport framing to keep the enlarged card dead center on screen
     let maxHalfW = targetWidth / 2;
@@ -474,14 +617,13 @@ export function focusAndAlign(nodeId) {
     }
 
     const paddingX = 80;
-    const paddingY = 80;
     const scaleX = (state.width - paddingX * 2) / (2 * maxHalfW);
-    const scaleY = (state.height - paddingY * 2) / (2 * maxHalfH);
+    const scaleY = (visibleHeight - 20) / (2 * maxHalfH);
     let scale = Math.min(scaleX, scaleY);
-    scale = Math.max(0.45, Math.min(scale, 1.05));
+    scale = Math.max(0.40, Math.min(scale, 1.0));
 
     const transform = d3.zoomIdentity
-        .translate(state.width / 2, state.height / 2)
+        .translate(state.width / 2, targetCenterY)
         .scale(scale)
         .translate(-centerX, -centerY);
 
@@ -489,4 +631,281 @@ export function focusAndAlign(nodeId) {
         .duration(800)
         .ease(d3.easeCubicInOut)
         .call(state.zoom.transform, transform);
+}
+
+export function adjustExpandedCardHeight(nodeId, newTargetH) {
+    const node = state.nodes.find(n => n.id === nodeId);
+    if (!node) return;
+    node.displayH = newTargetH;
+
+    const headerControls = document.querySelector(".header-controls");
+    const headerHeight = headerControls ? headerControls.getBoundingClientRect().height : 64;
+    const visibleTop = headerHeight + 16;
+    const visibleBottom = state.height - 20;
+    const visibleHeight = Math.max(visibleBottom - visibleTop, 450);
+    const targetCenterY = visibleTop + visibleHeight / 2;
+
+    const prereqNodes = state.nodes.filter(n => n.supports && n.supports.includes(node.id));
+    const supportNodes = (node.supports || []).map(id => state.nodes.find(n => n.id === id)).filter(Boolean);
+    const spacingX = (node.displayW / 2) + (DEFAULT_WIDTH / 2) + 70;
+
+    let maxHalfW = node.displayW / 2;
+    let maxHalfH = newTargetH / 2;
+
+    if (prereqNodes.length > 0) {
+        maxHalfW = Math.max(maxHalfW, spacingX + DEFAULT_WIDTH / 2);
+        const prereqH = prereqNodes.length * DEFAULT_HEIGHT + (prereqNodes.length - 1) * 20;
+        maxHalfH = Math.max(maxHalfH, prereqH / 2);
+    }
+    if (supportNodes.length > 0) {
+        maxHalfW = Math.max(maxHalfW, spacingX + DEFAULT_WIDTH / 2);
+        const supportH = supportNodes.length * DEFAULT_HEIGHT + (supportNodes.length - 1) * 20;
+        maxHalfH = Math.max(maxHalfH, supportH / 2);
+    }
+
+    const paddingX = 80;
+    const scaleX = (state.width - paddingX * 2) / (2 * maxHalfW);
+    const scaleY = (visibleHeight - 20) / (2 * maxHalfH);
+    let scale = Math.min(scaleX, scaleY);
+    scale = Math.max(0.35, Math.min(scale, 1.0));
+
+    const centerX = state.width / 2;
+    const centerY = state.height / 2;
+
+    const transform = d3.zoomIdentity
+        .translate(state.width / 2, targetCenterY)
+        .scale(scale)
+        .translate(-centerX, -centerY);
+
+    state.svg.transition()
+        .duration(400)
+        .ease(d3.easeCubicOut)
+        .call(state.zoom.transform, transform);
+
+    updateStyles();
+}
+
+export function showTop25Standards(mode = 'supports') {
+    if (!state.nodes.length || !state.simulation) return;
+
+    const isPrereqMode = mode === 'prereqs';
+    const isTotalMode = mode === 'total';
+    const getMetric = (n) => {
+        if (isPrereqMode) return n.prereqCount || 0;
+        if (isTotalMode) return n.totalSupportCount || 0;
+        return n.supportCount || 0;
+    };
+
+    state.simulation.stop();
+    hideTooltip();
+
+    // Exit any expanded single-card state
+    state.nodes.forEach(n => {
+        n.isExpanded = false;
+        n.fx = n.x;
+        n.fy = n.y;
+    });
+    state.nodeGroup.classed("is-expanded", false).classed("dimmed", false);
+    state.nodeGroup.select(".node-foreign-wrapper").style("width", null).style("height", null).style("--card-scale", null);
+    state.rects.classed("focused-node", false);
+    state.link.classed("dimmed", false);
+
+    // Rank standards by selected metric (descending; tie-break by direct support count then code)
+    const ranked = [...state.nodes]
+        .sort((a, b) => getMetric(b) - getMetric(a) || (b.supportCount || 0) - (a.supportCount || 0) || a.id.localeCompare(b.id));
+    const top25 = ranked.slice(0, 25);
+    const top25Ids = new Set(top25.map(n => n.id));
+    const rankMap = new Map(top25.map((n, i) => [n.id, i + 1]));
+
+    state.top25Mode = mode;
+    state.top25Ids = top25Ids;
+    setTop25Chrome(mode);
+
+    // Scale card area proportionally to metric using sqrt on linear dimensions
+    const minCount = getMetric(top25[top25.length - 1]) || 1;
+    const maxCount = Math.max(getMetric(top25[0]) || 1, minCount + 1);
+    const maxScale = isTotalMode ? 1.65 : (isPrereqMode ? 1.72 : 1.95);
+    const sizeScale = d3.scaleSqrt().domain([minCount, maxCount]).range([1.0, maxScale]);
+
+    const BASE_W = 260;
+    const BASE_H = 126;
+    const customSizes = new Map();
+    const cardScales = new Map();
+
+    top25.forEach(n => {
+        const factor = sizeScale(getMetric(n) || minCount);
+        const w = Math.round(BASE_W * factor);
+        const h = Math.round(BASE_H * factor);
+        customSizes.set(n.id, { w, h });
+        cardScales.set(n.id, (1 + (factor - 1) * 0.72).toFixed(3));
+    });
+
+    // Pack the 25 size-scaled rectangles around the center (#1 in center) with zero overlap
+    const centerX = state.width / 2;
+    const centerY = state.height / 2;
+    const aspect = Math.max(1.25, Math.min(2.0, state.width / Math.max(state.height, 400)));
+    const goldenAngle = 2.399963229728653;
+
+    const placed = top25.map((n, i) => {
+        const { w, h } = customSizes.get(n.id);
+        let x = centerX;
+        let y = centerY;
+        if (i > 0) {
+            const angle = i * goldenAngle;
+            const radius = 230 * Math.sqrt(i);
+            x = centerX + Math.cos(angle) * radius * aspect;
+            y = centerY + Math.sin(angle) * radius / Math.sqrt(aspect);
+        }
+        return { node: n, x, y, w, h, rank: i };
+    });
+
+    const padX = 32;
+    const padY = 28;
+    const totalIters = 180;
+
+    for (let iter = 0; iter < totalIters; iter++) {
+        // Pull gently toward center during early/mid iterations so cluster stays tight
+        if (iter < totalIters - 40) {
+            const pull = 0.03 * (1 - iter / (totalIters - 40));
+            for (let i = 1; i < placed.length; i++) {
+                placed[i].x += (centerX - placed[i].x) * pull;
+                placed[i].y += (centerY - placed[i].y) * pull * aspect;
+            }
+        }
+
+        // Exact AABB collision separation
+        for (let i = 0; i < placed.length; i++) {
+            for (let j = i + 1; j < placed.length; j++) {
+                const a = placed[i];
+                const b = placed[j];
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const minDistX = (a.w + b.w) / 2 + padX;
+                const minDistY = (a.h + b.h) / 2 + padY;
+                const overlapX = minDistX - Math.abs(dx);
+                const overlapY = minDistY - Math.abs(dy);
+
+                if (overlapX > 0 && overlapY > 0) {
+                    // Keep #1 anchored near center; move lower-ranked card slightly more
+                    const weightA = i === 0 ? 0.05 : 0.4;
+                    const weightB = 1 - weightA;
+
+                    if (overlapX < overlapY) {
+                        const sign = dx === 0 ? (j % 2 === 0 ? 1 : -1) : Math.sign(dx);
+                        a.x -= sign * overlapX * weightA;
+                        b.x += sign * overlapX * weightB;
+                    } else {
+                        const sign = dy === 0 ? (j % 2 === 0 ? 1 : -1) : Math.sign(dy);
+                        a.y -= sign * overlapY * weightA;
+                        b.y += sign * overlapY * weightB;
+                    }
+                }
+            }
+        }
+    }
+
+    const posMap = new Map(placed.map(p => [p.node.id, { tx: p.x, ty: p.y }]));
+
+    state.nodes.forEach(n => {
+        if (posMap.has(n.id)) {
+            const p = posMap.get(n.id);
+            n.tx = p.tx;
+            n.ty = p.ty;
+        } else {
+            n.tx = centerX;
+            n.ty = centerY;
+        }
+        n.fx = n.tx;
+        n.fy = n.ty;
+    });
+
+    // Update headers, support-count pill, and size-scaled typography
+    state.nodeGroup.classed("hidden-node", n => !top25Ids.has(n.id));
+    state.nodeGroup.classed("top25-card", n => top25Ids.has(n.id));
+
+    state.nodeGroup.filter(d => top25Ids.has(d.id))
+        .select(".node-foreign-wrapper")
+        .style("--card-scale", d => cardScales.get(d.id) || "1");
+
+    state.nodeGroup.filter(d => top25Ids.has(d.id))
+        .select(".node-header")
+        .html(d => `
+            <span class="inline-flex items-center"><span class="top25-rank">#${rankMap.get(d.id)}</span><span>${d.id}</span></span>
+            <span class="grade-badge">${d.grade}</span>
+        `);
+
+    state.nodeGroup.filter(d => !top25Ids.has(d.id))
+        .select(".node-header")
+        .html(d => `
+            <span>${d.id}</span>
+            <span class="grade-badge">${d.grade}</span>
+        `);
+
+    state.expandedArea.filter(d => top25Ids.has(d.id)).html(d => {
+        const count = getMetric(d);
+        if (isPrereqMode) {
+            return `<span class="top25-prereq-pill">Requires <strong>${count}</strong> standard${count === 1 ? '' : 's'}</span>`;
+        }
+        if (isTotalMode) {
+            const direct = d.supportCount || 0;
+            const indirect = Math.max(0, count - direct);
+            return `<span class="top25-total-pill"><strong>${count}</strong> total (${direct} direct · ${indirect} indirect)</span>`;
+        }
+        return `<span class="top25-support-pill">Supports <strong>${count}</strong> standard${count === 1 ? '' : 's'}</span>`;
+    });
+    state.expandedArea.filter(d => !top25Ids.has(d.id)).html("");
+
+    // Raise larger/higher-ranked cards slightly above links
+    top25.slice().reverse().forEach(n => {
+        state.nodeGroup.filter(d => d.id === n.id).raise();
+    });
+
+    animateLayout(800, null, DEFAULT_WIDTH, DEFAULT_HEIGHT, customSizes);
+
+    // Frame all 25 cards cleanly between top header and bottom banner
+    const headerControls = document.querySelector(".header-controls");
+    const headerHeight = headerControls ? headerControls.getBoundingClientRect().height : 64;
+    const topMargin = headerHeight + 22;
+    const bottomMargin = 66;
+    const sideMargin = 48;
+
+    const minX = d3.min(placed, p => p.x - p.w / 2);
+    const maxX = d3.max(placed, p => p.x + p.w / 2);
+    const minY = d3.min(placed, p => p.y - p.h / 2);
+    const maxY = d3.max(placed, p => p.y + p.h / 2);
+
+    const contentW = Math.max(maxX - minX, 1);
+    const contentH = Math.max(maxY - minY, 1);
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+
+    const availW = Math.max(state.width - sideMargin * 2, 300);
+    const availH = Math.max(state.height - topMargin - bottomMargin, 300);
+    const scale = Math.max(0.15, Math.min(availW / contentW, availH / contentH, 1.05));
+    const targetCenterY = topMargin + availH / 2;
+
+    const transform = d3.zoomIdentity
+        .translate(state.width / 2, targetCenterY)
+        .scale(scale)
+        .translate(-cx, -cy);
+
+    state.svg.transition()
+        .duration(800)
+        .ease(d3.easeCubicInOut)
+        .call(state.zoom.transform, transform);
+
+    if (window.MathJax && window.MathJax.typesetPromise) {
+        const visibleEls = state.nodeGroup.filter(d => top25Ids.has(d.id)).nodes();
+        if (visibleEls.length) {
+            MathJax.typesetPromise(visibleEls).catch(() => {});
+        }
+    }
+}
+
+export function toggleTop25View(mode = 'supports') {
+    if (state.top25Mode === mode) {
+        resetFocus();
+    } else {
+        showTop25Standards(mode);
+    }
 }
