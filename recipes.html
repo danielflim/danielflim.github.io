@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder & Scaler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-2xl mx-auto">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-slate-800 mb-2">Recipe Library</h1>
+            <p class="text-slate-500">Search and scale your favorite meals</p>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="relative mb-6">
+            <input type="text" id="searchInput" 
+                   placeholder="Search for a food..." 
+                   class="w-full p-4 pl-12 rounded-2xl border-none shadow-sm focus:ring-2 focus:ring-blue-500 outline-none text-lg">
+            <svg class="w-6 h-6 absolute left-4 top-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+        </div>
+
+        <!-- Food List -->
+        <div id="foodList" class="space-y-2 max-h-[60vh] overflow-y-auto custom-scroll pr-2">
+            <div class="text-center py-10 text-slate-400">Loading recipes from database...</div>
+        </div>
+    </div>
+
+    <!-- Modal Window -->
+    <div id="modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+        <div class="glass w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-start">
+                <div>
+                    <h2 id="modalName" class="text-2xl font-bold text-slate-800"></h2>
+                </div>
+                <button onclick="closeModal()" class="p-2 hover:bg-slate-100 rounded-full transition-colors">
+                    <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto custom-scroll flex-grow">
+                <!-- Serving Size Control -->
+                <div class="bg-blue-50 p-4 rounded-2xl mb-6 flex items-center justify-between">
+                    <span class="font-semibold text-blue-800">Adjust Serving Size</span>
+                    <div class="flex items-center space-x-3">
+                        <button onclick="adjustServing(-1)" class="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center font-bold text-blue-600 hover:bg-blue-100">-</button>
+                        <input type="number" id="servingInput" class="w-16 text-center bg-transparent font-bold text-blue-800 text-lg outline-none" min="0.1" step="1">
+                        <button onclick="adjustServing(1)" class="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center font-bold text-blue-600 hover:bg-blue-100">+</button>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">Ingredients</h3>
+                        <ul id="ingredientList" class="space-y-2"></ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">Instructions</h3>
+                        <div id="modalInstructions" class="text-slate-700 leading-relaxed whitespace-pre-wrap bg-slate-50 p-4 rounded-xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQVFRg8RkoO2A4TPOJcoYboBRMyCoxrUHPTQdxADAMF1ADqxQy5mXzU3QSeozvDQxD9TfQxOLAyf6G5/pub?output=tsv';
+        
+        let allRecipes = [];
+        let activeRecipe = null;
+
+        async function loadData() {
+            const listEl = document.getElementById('foodList');
+            try {
+                const response = await fetch(TSV_URL);
+                if (!response.ok) throw new Error("Could not fetch data");
+                
+                const text = await response.text();
+                const rows = text.trim().split(/\r?\n/).map(row => row.split('\t'));
+                
+                if (rows.length < 2) {
+                    listEl.innerHTML = `<div class="text-amber-600 text-center py-10">Database is empty or link is incorrect.</div>`;
+                    return;
+                }
+
+                // Map Headers (cleaning up any invisible characters or whitespace)
+                const headers = rows[0].map(h => h.trim().toLowerCase());
+                
+                const colIdx = {
+                    name: headers.findIndex(h => h.includes('food name')),
+                    ingredients: headers.findIndex(h => h.includes('ingredients')),
+                    recipe: headers.findIndex(h => h.includes('recipe')),
+                    servings: headers.findIndex(h => h.includes('serving size')) // Updated to look specifically for "Serving Size"
+                };
+
+                // Fallback check: if headers aren't found by specific name, try broader terms
+                if (colIdx.name === -1) colIdx.name = headers.findIndex(h => h.includes('food'));
+                if (colIdx.servings === -1) colIdx.servings = headers.findIndex(h => h.includes('servings'));
+                
+                // Final hard-coded defaults if all else fails
+                if (colIdx.name === -1) colIdx.name = 0;
+                if (colIdx.servings === -1) colIdx.servings = 1;
+                if (colIdx.ingredients === -1) colIdx.ingredients = 2;
+                if (colIdx.recipe === -1) colIdx.recipe = 3;
+
+                allRecipes = rows.slice(1)
+                    .filter(row => row[colIdx.name] && row[colIdx.name].trim() !== "")
+                    .map(row => {
+                        // Extract base servings from the "Serving Size" column
+                        const baseServingsValue = parseFloat(row[colIdx.servings]);
+                        return {
+                            name: row[colIdx.name]?.trim(),
+                            ingredients: row[colIdx.ingredients]?.trim() || "",
+                            recipe: row[colIdx.recipe]?.trim() || "No instructions provided.",
+                            baseServings: isNaN(baseServingsValue) || baseServingsValue <= 0 ? 1 : baseServingsValue
+                        };
+                    })
+                    .sort((a, b) => a.name.localeCompare(b.name));
+
+                renderList(allRecipes);
+            } catch (error) {
+                console.error(error);
+                listEl.innerHTML = `
+                    <div class="text-red-500 text-center py-10">
+                        <p class="font-bold">Error Loading Data</p>
+                        <p class="text-sm">Please ensure the Google Sheet is "Published to Web" as a TSV.</p>
+                    </div>`;
+            }
+        }
+
+        function renderList(recipes) {
+            const container = document.getElementById('foodList');
+            container.innerHTML = '';
+            
+            if (recipes.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-400">No results found.</div>`;
+                return;
+            }
+
+            recipes.forEach(recipe => {
+                const item = document.createElement('div');
+                item.className = 'glass p-4 rounded-2xl cursor-pointer hover:shadow-md hover:scale-[1.01] transition-all flex justify-between items-center group border border-transparent hover:border-blue-100';
+                item.innerHTML = `
+                    <span class="font-semibold text-slate-700">${recipe.name}</span>
+                    <span class="text-slate-300 group-hover:text-blue-500 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </span>
+                `;
+                item.onclick = () => openModal(recipe);
+                container.appendChild(item);
+            });
+        }
+
+        document.getElementById('searchInput').oninput = (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = allRecipes.filter(r => r.name.toLowerCase().includes(term));
+            renderList(filtered);
+        };
+
+        function openModal(recipe) {
+            activeRecipe = recipe;
+            document.getElementById('modalName').textContent = recipe.name;
+            document.getElementById('modalInstructions').textContent = recipe.recipe;
+            
+            // Set the input value to the default serving size from the spreadsheet
+            document.getElementById('servingInput').value = recipe.baseServings;
+            
+            updateIngredientDisplay();
+            document.getElementById('modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function adjustServing(delta) {
+            const input = document.getElementById('servingInput');
+            let val = parseFloat(input.value) || 1;
+            val = Math.max(0.1, val + delta);
+            input.value = val;
+            updateIngredientDisplay();
+        }
+
+        document.getElementById('servingInput').oninput = updateIngredientDisplay;
+
+        function updateIngredientDisplay() {
+            if (!activeRecipe) return;
+            
+            const currentServings = parseFloat(document.getElementById('servingInput').value) || 1;
+            const ratio = currentServings / activeRecipe.baseServings;
+            const listEl = document.getElementById('ingredientList');
+            listEl.innerHTML = '';
+
+            const ings = activeRecipe.ingredients.split(',').map(s => s.trim()).filter(s => s);
+            
+            ings.forEach(ing => {
+                const match = ing.match(/^([\d.]+)/);
+                let displayIng = ing;
+                
+                if (match) {
+                    const originalQty = parseFloat(match[1]);
+                    const newQty = (originalQty * ratio).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+                    displayIng = ing.replace(match[1], `<span class="font-bold text-blue-600">${newQty}</span>`);
+                }
+
+                const li = document.createElement('li');
+                li.className = 'text-slate-600 flex items-start space-x-2 bg-slate-50/50 p-2 rounded-lg border border-slate-100';
+                li.innerHTML = `
+                    <span class="text-blue-400 mt-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" /></svg>
+                    </span>
+                    <span>${displayIng}</span>
+                `;
+                listEl.appendChild(li);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', loadData);
+    </script>
+</body>
+</html>
