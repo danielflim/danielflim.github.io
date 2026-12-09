@@ -150,23 +150,19 @@
       <div class="metrics">
         <span class="metric-item">
           <span id="dot-d2" class="dot"></span>
-          <span class="muted">D₂=</span><strong id="val-d2">0.40D</strong>
+          <span class="muted">D₁=</span><strong id="val-d2">0.40D</strong>
         </span>
         <span class="muted">+</span>
         <span class="metric-item">
           <span id="dot-d1" class="dot"></span>
-          <span class="muted">D₁=</span><strong id="val-d1">0.60D</strong>
+          <span class="muted">D₂=</span><strong id="val-d1">0.60D</strong>
         </span>
         <span class="muted">=</span>
         <strong>D</strong>
         <span id="status-badge" class="badge hidden"></span>
       </div>
       <div class="btn-group">
-        <button id="btn-meet" type="button" title="Horizontal lines match at t = 2 min">⅓D (Meet @ 2m)</button>
-        <button id="btn-match" type="button" title="Pooh and Piglet travel at the exact same speed">0.2D (Same slope)</button>
-        <button id="btn-half" type="button" title="Split D evenly">0.5D</button>
         <button id="btn-reset" type="button">Reset</button>
-        <button id="btn-theme" type="button" title="Toggle light/dark theme">Theme</button>
       </div>
     </div>
 
@@ -176,14 +172,16 @@
 
     <div class="footer">
       <div class="slider-row">
-        <label for="d2-slider" class="muted">Move <strong style="color: var(--fg)">D₂</strong>:</label>
+        <label for="d2-slider" class="muted">Move <strong style="color: var(--fg)">D₁</strong>:</label>
         <input id="d2-slider" type="range" min="0.02" max="0.98" step="0.001" value="0.40" />
         <div class="sum-bar-wrap">
-          <div class="sum-bar" title="D2 + D1 = D">
+          <div class="sum-bar" title="Distance traveled before meeting: Pooh (yellow) + Piglet (purple) = D">
             <div id="bar-d2"></div>
             <div id="bar-d1"></div>
           </div>
-          <span class="muted" style="font-family: ui-monospace, monospace; font-size: 12px;">D₂+D₁=D</span>
+          <span class="muted" style="font-family: ui-monospace, monospace; font-size: 12px; font-variant-numeric: tabular-nums;">
+            Pooh <strong id="dist-pooh">0.73D</strong> · Piglet <strong id="dist-piglet">0.27D</strong>
+          </span>
         </div>
       </div>
 
@@ -192,17 +190,17 @@
           <span class="card-label">
             <span id="leg-yellow" class="swatch"></span>
             <span>Pooh</span>
-            <span class="muted" style="font-weight: 400;">(D₂ in 1m)</span>
+            <span class="muted" style="font-weight: 400;">(D₁ in 1m)</span>
           </span>
-          <span id="eq-yellow">meets D₁ @ 1.50m</span>
+          <span id="eq-yellow">meets D₂ @ 1.50m</span>
         </div>
         <div class="card">
           <span class="card-label">
             <span id="leg-purple" class="swatch"></span>
             <span>Piglet</span>
-            <span class="muted" style="font-weight: 400;">(D₁ in 4m)</span>
+            <span class="muted" style="font-weight: 400;">(D₂ in 4m)</span>
           </span>
-          <span id="eq-purple">meets D₂ @ 2.67m</span>
+          <span id="eq-purple">meets D₁ @ 2.67m</span>
         </div>
       </div>
     </div>
@@ -225,6 +223,8 @@
       const eqPurple = document.getElementById('eq-purple');
       const barD2 = document.getElementById('bar-d2');
       const barD1 = document.getElementById('bar-d1');
+      const distPoohEl = document.getElementById('dist-pooh');
+      const distPigletEl = document.getElementById('dist-piglet');
       const dotD2 = document.getElementById('dot-d2');
       const dotD1 = document.getElementById('dot-d1');
       const legYellow = document.getElementById('leg-yellow');
@@ -358,10 +358,16 @@
         dotD1.style.backgroundColor = pal.purple;
         legYellow.style.backgroundColor = pal.yellow;
         legPurple.style.backgroundColor = pal.purple;
+        const distPooh = (4 * d2) / (4 * d2 + d1);
+        const distPiglet = d1 / (4 * d2 + d1);
         barD2.style.backgroundColor = pal.yellowHandle;
         barD1.style.backgroundColor = pal.purple;
-        barD2.style.width = (d2 * 100).toFixed(2) + '%';
-        barD1.style.width = (d1 * 100).toFixed(2) + '%';
+        barD2.style.width = (distPooh * 100).toFixed(2) + '%';
+        barD1.style.width = (distPiglet * 100).toFixed(2) + '%';
+        distPoohEl.textContent = fmtD(distPooh);
+        distPigletEl.textContent = fmtD(distPiglet);
+        distPoohEl.style.color = pal.yellow;
+        distPigletEl.style.color = pal.purple;
 
         const isHorizMatch = Math.abs(tPoohAtD1 - tPigletAtD2) < 0.04;
         const isSameSlope = Math.abs(d2 - 0.2) < 0.004;
@@ -375,8 +381,8 @@
           statusBadge.classList.add('hidden');
         }
 
-        eqYellow.textContent = `meets D₁ @ ${fmtMin(tPoohAtD1)}`;
-        eqPurple.textContent = `meets D₂ @ ${fmtMin(tPigletAtD2)}`;
+        eqYellow.textContent = `meets D₂ @ ${fmtMin(tPoohAtD1)}`;
+        eqPurple.textContent = `meets D₁ @ ${fmtMin(tPigletAtD2)}`;
 
         svg.setAttribute('viewBox', `0 0 ${width} ${HEIGHT}`);
         svg.setAttribute('width', String(width));
@@ -562,12 +568,12 @@
 
         if (poohInBounds && pigletInBounds) {
           const poohAbove = yPoohH <= yPigletH;
-          drawHLineTag(yPoohH, `Pooh@D₁ ${fmtMin(tPoohAtD1)}`, pal.yellow, hClose ? !poohAbove : false);
-          drawHLineTag(yPigletH, `Piglet@D₂ ${fmtMin(tPigletAtD2)}`, pal.purple, hClose ? poohAbove : false);
+          drawHLineTag(yPoohH, `Pooh@D₂ ${fmtMin(tPoohAtD1)}`, pal.yellow, hClose ? !poohAbove : false);
+          drawHLineTag(yPigletH, `Piglet@D₁ ${fmtMin(tPigletAtD2)}`, pal.purple, hClose ? poohAbove : false);
         } else if (poohInBounds) {
-          drawHLineTag(yPoohH, `Pooh@D₁ ${fmtMin(tPoohAtD1)}`, pal.yellow, false);
+          drawHLineTag(yPoohH, `Pooh@D₂ ${fmtMin(tPoohAtD1)}`, pal.yellow, false);
         } else if (pigletInBounds) {
-          drawHLineTag(yPigletH, `Piglet@D₂ ${fmtMin(tPigletAtD2)}`, pal.purple, false);
+          drawHLineTag(yPigletH, `Piglet@D₁ ${fmtMin(tPigletAtD2)}`, pal.purple, false);
         }
 
         // Pooh & Piglet line pills
@@ -582,14 +588,14 @@
         svg.appendChild(el('rect', { x: pigletPos.x - 27, y: pigletPos.y - 10, width: 54, height: 20, rx: 10, fill: pal.purpleBadgeBg, stroke: pal.purple, 'stroke-width': 1.25 }));
         svg.appendChild(el('text', { x: pigletPos.x, y: pigletPos.y + 4, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': '700', fill: pal.purpleBadgeText }, 'Piglet'));
 
-        // D1 badge
+        // D2 badge (auto-constrained purple vertical line)
         const badgesClose = Math.abs(xD1 - xD2) < 62;
         const d1BadgeY = badgesClose ? y5 + 16 : y5 - 14;
         svg.appendChild(el('rect', { x: xD1 - 17, y: d1BadgeY - 11, width: 34, height: 20, rx: 5, fill: pal.purpleBadgeBg, stroke: pal.purple, 'stroke-width': 1.25 }));
         svg.appendChild(el('text', {
           x: xD1, y: d1BadgeY + 3, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': '600',
           fill: pal.purpleBadgeText, 'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace'
-        }, 'D₁'));
+        }, 'D₂'));
 
         // Bottom x-axis labels for D1 & D2
         const bottomClose = Math.abs(xD1 - xD2) < 52;
@@ -615,7 +621,7 @@
         dragGroup.appendChild(el('text', {
           x: xD2, y: d2PillY + 4, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': '700',
           fill: pal.yellowHandleText, 'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace'
-        }, '‹ D₂ ›'));
+        }, '‹ D₁ ›'));
 
         const yMid = mapY(2.5);
         dragGroup.appendChild(el('circle', { cx: xD2, cy: yMid, r: 6, fill: pal.yellowHandle, stroke: pal.bg, 'stroke-width': 1.5 }));
@@ -657,14 +663,7 @@
       svg.addEventListener('pointercancel', endDrag);
 
       slider.addEventListener('input', (e) => { d2 = clampD2(parseFloat(e.target.value)); render(); });
-      document.getElementById('btn-meet').addEventListener('click', () => { d2 = 1 / 3; render(); });
-      document.getElementById('btn-match').addEventListener('click', () => { d2 = 0.2; render(); });
-      document.getElementById('btn-half').addEventListener('click', () => { d2 = 0.5; render(); });
       document.getElementById('btn-reset').addEventListener('click', () => { d2 = DEFAULT_D2; render(); });
-      document.getElementById('btn-theme').addEventListener('click', () => {
-        document.documentElement.classList.toggle('light');
-        render();
-      });
 
       const ro = new ResizeObserver((entries) => {
         for (const entry of entries) {
