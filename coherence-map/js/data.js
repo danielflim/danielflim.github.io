@@ -1,5 +1,5 @@
-import { MAPPING_URL, CONTENT_BASE_URL, CONTENT_SHEETS, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=10';
-import { getGradeFromCode, inferDomain, fixImagePaths } from './utils.js?v=10';
+import { MAPPING_URL, CONTENT_BASE_URL, CONTENT_SHEETS, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=12';
+import { getGradeFromCode, inferDomain, fixImagePaths, isValidPrerequisite } from './utils.js?v=12';
 
 export async function loadStandardsData(onProgress) {
     if (onProgress) onProgress("Connecting to Database...");
@@ -109,10 +109,12 @@ export async function loadStandardsData(onProgress) {
     nodes.forEach(node => {
         const uniqueTargets = new Set();
         node.supports.forEach(destId => {
-            if (destId !== node.id && nodeMap.has(destId)) {
+            const targetNode = nodeMap.get(destId);
+            if (targetNode && isValidPrerequisite(node, targetNode)) {
                 uniqueTargets.add(destId);
             }
         });
+        node.supports = Array.from(uniqueTargets);
         node.supportCount = uniqueTargets.size;
         adjMap.set(node.id, uniqueTargets);
         uniqueTargets.forEach(destId => {

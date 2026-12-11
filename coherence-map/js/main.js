@@ -1,6 +1,6 @@
 import { state } from './state.js';
-import { colors, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=10';
-import { loadStandardsData } from './data.js?v=10';
+import { colors, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=12';
+import { loadStandardsData } from './data.js?v=12';
 import { 
     applyFilter, 
     resetFocus, 
@@ -11,9 +11,9 @@ import {
     updateStyles, 
     showTooltip, 
     hideTooltip 
-} from './layout.js?v=11';
-import { initSearch } from './search.js?v=10';
-import { initFilters } from './filters.js?v=10';
+} from './layout.js?v=13';
+import { initSearch } from './search.js?v=12';
+import { initFilters } from './filters.js?v=13';
 
 // Expose global handlers so inline onclick attributes continue working
 window.focusAndAlign = focusAndAlign;

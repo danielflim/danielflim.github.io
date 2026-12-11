@@ -1,7 +1,7 @@
 import { state } from './state.js';
-import { colors, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=10';
-import { getGradeWeight, getIntersection } from './utils.js?v=10';
-import { syncFiltersToNode, syncFiltersToSelection, clearFilterSelection, getDomainsForGrade } from './filters.js?v=10';
+import { colors, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=12';
+import { getGradeWeight, getIntersection } from './utils.js?v=12';
+import { syncFiltersToNode, syncFiltersToSelection, clearFilterSelection, getDomainsForGrade } from './filters.js?v=13';
 
 function getTopBarHeight() {
     const topBars = document.getElementById('top-bars') || document.querySelector('.header-controls');

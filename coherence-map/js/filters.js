@@ -19,6 +19,15 @@ const GRADE_SELECT_ORDER = [
 
 const HS_COURSES = new Set(['Geometry', 'Algebra 1', 'Algebra 2', 'Quantitative Reasoning']);
 
+const GRADE_DISPLAY_LABELS = {
+    'Geometry': 'Geometry + Probability',
+    'Algebra 1': 'Algebra 1 + Data Analytics'
+};
+
+function getGradeDisplayLabel(grade) {
+    return GRADE_DISPLAY_LABELS[grade] || grade;
+}
+
 function getElements() {
     return {
         gradeSelect: document.getElementById('grade-select'),
@@ -154,7 +163,7 @@ export function initFilters({ onGradeChange, onDomainChange, onStandardChange } 
     orderedGrades.forEach(grade => {
         const opt = document.createElement('option');
         opt.value = grade;
-        opt.textContent = grade;
+        opt.textContent = getGradeDisplayLabel(grade);
         gradeSelect.appendChild(opt);
     });
 
@@ -202,7 +211,7 @@ export function syncFiltersToSelection(grade = '', domain = '', standardId = '')
     if (!Array.from(gradeSelect.options).some(o => o.value === grade)) {
         const opt = document.createElement('option');
         opt.value = grade;
-        opt.textContent = grade;
+        opt.textContent = getGradeDisplayLabel(grade);
         gradeSelect.appendChild(opt);
     }
 

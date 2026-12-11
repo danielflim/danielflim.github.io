@@ -1,4 +1,56 @@
-import { IMG_PREFIX, domainMap, gradeOrder, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=10';
+import { IMG_PREFIX, domainMap, gradeOrder, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=12';
+
+const PREREQ_LEVEL = {
+    'Kindergarten': 0,
+    'Grade 1': 1,
+    'Grade 2': 2,
+    'Grade 3': 3,
+    'Grade 4': 4,
+    'Grade 5': 5,
+    'Grade 6': 6,
+    'Grade 7': 7,
+    'Grade 8': 8,
+    'Geometry': 9,
+    'Algebra 1': 9,
+    'Algebra 2': 10,
+    'Quantitative Reasoning': 11,
+    'High School': 12
+};
+
+export function getOpaaNumber(node) {
+    if (!node) return null;
+    if (node.domain) {
+        const dm = node.domain.match(/ʻ?[ŌO]paʻ?a\s+(\d+)/i);
+        if (dm) return parseInt(dm[1], 10);
+    }
+    if (node.id) {
+        const cm = node.id.match(/^(?:A1|A2|G|QR)\.(\d+)\./i);
+        if (cm) return parseInt(cm[1], 10);
+    }
+    return null;
+}
+
+export function isValidPrerequisite(prereqNode, targetNode) {
+    if (!prereqNode || !targetNode) return false;
+    if (prereqNode.id === targetNode.id) return false;
+
+    const pLevel = PREREQ_LEVEL[prereqNode.grade];
+    const tLevel = PREREQ_LEVEL[targetNode.grade];
+    if (pLevel !== undefined && tLevel !== undefined && pLevel > tLevel) {
+        return false;
+    }
+
+    // Within the same high school course, a later ʻŌpaʻa cannot serve as a prerequisite for an earlier ʻŌpaʻa
+    if (prereqNode.grade === targetNode.grade) {
+        const pOpaa = getOpaaNumber(prereqNode);
+        const tOpaa = getOpaaNumber(targetNode);
+        if (pOpaa !== null && tOpaa !== null && pOpaa > tOpaa) {
+            return false;
+        }
+    }
+
+    return true;
+}
 
 export function getGradeFromCode(code, gradeStr) {
     if (gradeStr) {
