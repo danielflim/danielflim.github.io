@@ -23,7 +23,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Custom Stylesheet -->
-    <link rel="stylesheet" href="css/styles.css?v=8">
+    <link rel="stylesheet" href="css/styles.css?v=10">
     <style>
         .node-foreign-wrapper ul ul,
         .expanded-content ul ul {
@@ -69,41 +69,72 @@
     <!-- Tooltip -->
     <div id="tooltip"></div>
 
-    <!-- Header Controls -->
-    <header class="header-controls">
-        <div class="flex items-center gap-2.5 flex-wrap">
-            <div>
-                <h1 class="text-xl font-black text-slate-900 tracking-tight leading-none">Coherence Map</h1>
-                <p class="text-[10px] font-bold text-blue-600 uppercase tracking-wider mt-1">Hawaii Mathematics Standards</p>
-            </div>
-            <button onclick="resetFocus()" class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition uppercase tracking-widest cursor-pointer">
-                Reset View
-            </button>
-            <button id="top25-supports-btn" onclick="toggleTop25View('supports')" title="Top 25 standards that directly support the most other standards" class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition uppercase tracking-widest cursor-pointer inline-flex items-center gap-1.5">
-                <span class="text-amber-500">★</span> Top 25: Direct Support
-            </button>
-            <button id="top25-total-btn" onclick="toggleTop25View('total')" title="Top 25 standards that support the most standards directly and indirectly" class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition uppercase tracking-widest cursor-pointer inline-flex items-center gap-1.5">
-                <span class="text-emerald-500">✦</span> Top 25: Total Impact
-            </button>
-            <button id="top25-prereqs-btn" onclick="toggleTop25View('prereqs')" title="Top 25 standards that require the most standards for support" class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition uppercase tracking-widest cursor-pointer inline-flex items-center gap-1.5">
-                <span class="text-purple-500">◆</span> Top 25: Most Prerequisites
-            </button>
-        </div>
-        
-        <!-- Search Bar -->
-        <div class="relative w-full max-w-xs">
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
+    <!-- Stacked Top Bars -->
+    <div id="top-bars" class="top-bars-wrapper">
+        <!-- Primary Header Controls -->
+        <header class="header-controls">
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <div>
+                    <h1 class="text-xl font-black text-slate-900 tracking-tight leading-none">Coherence Map</h1>
+                    <p class="text-[10px] font-bold text-blue-600 uppercase tracking-wider mt-1">Hawaii Mathematics Standards</p>
                 </div>
-                <input type="text" id="search" placeholder="Search code, description, or domain..." 
-                    class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 transition bg-white/50 focus:bg-white shadow-sm">
+                <button onclick="resetFocus()" class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition uppercase tracking-widest cursor-pointer">
+                    Reset View
+                </button>
+                <button id="top25-supports-btn" onclick="toggleTop25View('supports')" title="Top 25 standards that directly support the most other standards" class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition uppercase tracking-widest cursor-pointer inline-flex items-center gap-1.5">
+                    <span class="text-amber-500">★</span> Top 25: Direct Support
+                </button>
+                <button id="top25-total-btn" onclick="toggleTop25View('total')" title="Top 25 standards that support the most standards directly and indirectly" class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition uppercase tracking-widest cursor-pointer inline-flex items-center gap-1.5">
+                    <span class="text-emerald-500">✦</span> Top 25: Total Impact
+                </button>
+                <button id="top25-prereqs-btn" onclick="toggleTop25View('prereqs')" title="Top 25 standards that require the most standards for support" class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition uppercase tracking-widest cursor-pointer inline-flex items-center gap-1.5">
+                    <span class="text-purple-500">◆</span> Top 25: Most Prerequisites
+                </button>
             </div>
-            <div id="searchResults"></div>
-        </div>
-    </header>
+            
+            <!-- Search Bar -->
+            <div class="relative w-full max-w-xs">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <input type="text" id="search" placeholder="Search code, description, or domain..." 
+                        class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 transition bg-white/50 focus:bg-white shadow-sm">
+                </div>
+                <div id="searchResults"></div>
+            </div>
+        </header>
+
+        <!-- Secondary Cascading Navigation Bar -->
+        <nav class="filter-bar" aria-label="Standards navigation filters">
+            <div class="filter-group filter-group-grade">
+                <label for="grade-select" class="filter-label">Grade / Course</label>
+                <select id="grade-select" class="filter-select">
+                    <option value="">Select Grade / Course...</option>
+                </select>
+            </div>
+
+            <span class="filter-chevron" aria-hidden="true">›</span>
+
+            <div class="filter-group filter-group-domain">
+                <label id="domain-select-label" for="domain-select" class="filter-label">Domain / ʻŌpaʻa</label>
+                <select id="domain-select" class="filter-select" disabled>
+                    <option value="">Select Domain / ʻŌpaʻa...</option>
+                </select>
+            </div>
+
+            <span class="filter-chevron" aria-hidden="true">›</span>
+
+            <div class="filter-group filter-group-standard">
+                <label for="standard-select" class="filter-label">Standard</label>
+                <select id="standard-select" class="filter-select" disabled>
+                    <option value="">Select Standard...</option>
+                </select>
+            </div>
+        </nav>
+    </div>
 
     <!-- Top 25 Mode Banner -->
     <div id="top25-banner" class="top25-banner">
@@ -115,6 +146,6 @@
     <svg id="viz" class="w-full h-full"></svg>
 
     <!-- Modular Application Entry Point -->
-    <script type="module" src="js/main.js?v=8"></script>
+    <script type="module" src="js/main.js?v=11"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 import { state } from './state.js';
-import { colors } from './config.js?v=8';
+import { colors } from './config.js?v=10';
 
 export function initSearch(onSelectNode) {
     const searchInput = document.getElementById('search');

@@ -1,24 +1,45 @@
 import { state } from './state.js';
-import { colors, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=8';
-import { getGradeWeight, getIntersection } from './utils.js?v=8';
+import { colors, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=10';
+import { getGradeWeight, getIntersection } from './utils.js?v=10';
+import { syncFiltersToNode, syncFiltersToSelection, clearFilterSelection, getDomainsForGrade } from './filters.js?v=10';
+
+function getTopBarHeight() {
+    const topBars = document.getElementById('top-bars') || document.querySelector('.header-controls');
+    return topBars ? topBars.getBoundingClientRect().height : 112;
+}
+
+function clearColumnHeaders() {
+    if (state.g) {
+        state.g.selectAll('.column-headers-layer').remove();
+    }
+}
+
+function setStatusBanner(html) {
+    const banner = document.getElementById('top25-banner');
+    if (!banner) return;
+    if (html) {
+        banner.innerHTML = html;
+        banner.classList.add('visible');
+    } else {
+        banner.classList.remove('visible');
+    }
+}
 
 function setTop25Chrome(mode) {
     const supportsBtn = document.getElementById('top25-supports-btn');
     const totalBtn = document.getElementById('top25-total-btn');
     const prereqsBtn = document.getElementById('top25-prereqs-btn');
-    const banner = document.getElementById('top25-banner');
     if (supportsBtn) supportsBtn.classList.toggle('active', mode === 'supports');
     if (totalBtn) totalBtn.classList.toggle('active', mode === 'total');
     if (prereqsBtn) prereqsBtn.classList.toggle('active', mode === 'prereqs');
-    if (banner) {
-        banner.classList.toggle('visible', Boolean(mode));
-        if (mode === 'supports') {
-            banner.innerHTML = `<span class="text-amber-500 font-bold">★</span><span><strong>Top 25 Direct Support</strong> · Sized by standards directly supported · Click any card to inspect</span>`;
-        } else if (mode === 'total') {
-            banner.innerHTML = `<span class="text-emerald-500 font-bold">✦</span><span><strong>Top 25 Total Impact</strong> · Sized by standards supported directly &amp; indirectly · Click any card to inspect</span>`;
-        } else if (mode === 'prereqs') {
-            banner.innerHTML = `<span class="text-purple-500 font-bold">◆</span><span><strong>Top 25 Most Prerequisites</strong> · Sized by prerequisite standards required · Click any card to inspect</span>`;
-        }
+    if (mode === 'supports') {
+        setStatusBanner(`<span class="text-amber-500 font-bold">★</span><span><strong>Top 25 Direct Support</strong> · Sized by standards directly supported · Click any card to inspect</span>`);
+    } else if (mode === 'total') {
+        setStatusBanner(`<span class="text-emerald-500 font-bold">✦</span><span><strong>Top 25 Total Impact</strong> · Sized by standards supported directly &amp; indirectly · Click any card to inspect</span>`);
+    } else if (mode === 'prereqs') {
+        setStatusBanner(`<span class="text-purple-500 font-bold">◆</span><span><strong>Top 25 Most Prerequisites</strong> · Sized by prerequisite standards required · Click any card to inspect</span>`);
+    } else {
+        setStatusBanner('');
     }
 }
 
@@ -64,6 +85,9 @@ export function updateLinks() {
         } else if (state.top25Mode && state.top25Ids) {
             // Show direct support links among the Top 25 standards
             isHidden = !(state.top25Ids.has(d.source.id) && state.top25Ids.has(d.target.id) && d.source.id !== d.target.id);
+        } else if (state.selectedGrade) {
+            const matchNode = (n) => n.grade === state.selectedGrade && (!state.selectedDomain || n.domain === state.selectedDomain);
+            isHidden = !(matchNode(d.source) && matchNode(d.target) && d.source.id !== d.target.id);
         } else if (state.currentFilter !== 'all') {
             isHidden = (d.source.domain !== state.currentFilter || d.target.domain !== state.currentFilter);
         }
@@ -89,6 +113,14 @@ export function updateStyles() {
 }
 
 let activeAnimFrame = null;
+let pendingOverviewZoom = null;
+
+function cancelPendingOverviewZoom() {
+    if (pendingOverviewZoom !== null) {
+        clearTimeout(pendingOverviewZoom);
+        pendingOverviewZoom = null;
+    }
+}
 
 export function animateLayout(duration, focusId = null, tW = DEFAULT_WIDTH, tH = DEFAULT_HEIGHT, customSizes = null) {
     if (activeAnimFrame !== null) {
@@ -175,15 +207,21 @@ export function zoomToFitNodes(targetNodes) {
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
     
-    const padding = 100;
-    const scaleX = (state.width - padding * 2) / Math.max(dx, 1);
-    const scaleY = (state.height - padding * 2) / Math.max(dy, 1);
+    const topBarHeight = getTopBarHeight();
+    const paddingX = 80;
+    const paddingTop = topBarHeight + 30;
+    const paddingBottom = 40;
+    const availW = Math.max(state.width - paddingX * 2, 300);
+    const availH = Math.max(state.height - paddingTop - paddingBottom, 300);
+    const scaleX = availW / Math.max(dx, 1);
+    const scaleY = availH / Math.max(dy, 1);
     let scale = Math.min(scaleX, scaleY);
     
     scale = Math.max(0.08, Math.min(scale, 1.2));
+    const targetCenterY = paddingTop + availH / 2;
     
     const transform = d3.zoomIdentity
-        .translate(state.width / 2, state.height / 2)
+        .translate(state.width / 2, targetCenterY)
         .scale(scale)
         .translate(-cx, -cy);
         
@@ -227,7 +265,10 @@ export function applyFilter() {
 
         state.simulation.alpha(0.8).restart();
         
-        setTimeout(() => {
+        cancelPendingOverviewZoom();
+        pendingOverviewZoom = setTimeout(() => {
+            pendingOverviewZoom = null;
+            if (state.selectedGrade || state.top25Mode || state.nodes.some(n => n.isExpanded)) return;
             zoomToFitNodes(activeNodes);
         }, 300);
     } else {
@@ -288,7 +329,12 @@ export function resetFocus() {
         cancelAnimationFrame(activeAnimFrame);
         activeAnimFrame = null;
     }
+    cancelPendingOverviewZoom();
     clearTop25Mode();
+    clearColumnHeaders();
+    state.selectedGrade = '';
+    state.selectedDomain = '';
+    clearFilterSelection();
     state.nodes.forEach(n => {
         n.fx = null; n.fy = null;
         n.isExpanded = false;
@@ -316,8 +362,13 @@ export async function focusAndAlign(nodeId) {
     if (!centerNode || !state.simulation) return;
 
     state.simulation.stop();
+    cancelPendingOverviewZoom();
     hideTooltip();
     clearTop25Mode();
+    clearColumnHeaders();
+    state.selectedGrade = '';
+    state.selectedDomain = '';
+    syncFiltersToNode(centerNode);
 
     state.nodes.forEach(n => { n.isExpanded = false; n.fx = n.x; n.fy = n.y; });
     centerNode.isExpanded = true;
@@ -503,9 +554,8 @@ export async function focusAndAlign(nodeId) {
         wrapperNode.style.height = '';
     }
 
-    // Determine usable vertical viewport (accounting for the fixed top header)
-    const headerControls = document.querySelector(".header-controls");
-    const headerHeight = headerControls ? headerControls.getBoundingClientRect().height : 64;
+    // Determine usable vertical viewport (accounting for the stacked fixed top bars)
+    const headerHeight = getTopBarHeight();
     const visibleTop = headerHeight + 16;
     const visibleBottom = state.height - 20;
     const visibleHeight = Math.max(visibleBottom - visibleTop, 450);
@@ -638,8 +688,7 @@ export function adjustExpandedCardHeight(nodeId, newTargetH) {
     if (!node) return;
     node.displayH = newTargetH;
 
-    const headerControls = document.querySelector(".header-controls");
-    const headerHeight = headerControls ? headerControls.getBoundingClientRect().height : 64;
+    const headerHeight = getTopBarHeight();
     const visibleTop = headerHeight + 16;
     const visibleBottom = state.height - 20;
     const visibleHeight = Math.max(visibleBottom - visibleTop, 450);
@@ -697,7 +746,12 @@ export function showTop25Standards(mode = 'supports') {
     };
 
     state.simulation.stop();
+    cancelPendingOverviewZoom();
     hideTooltip();
+    clearColumnHeaders();
+    state.selectedGrade = '';
+    state.selectedDomain = '';
+    clearFilterSelection();
 
     // Exit any expanded single-card state
     state.nodes.forEach(n => {
@@ -862,9 +916,8 @@ export function showTop25Standards(mode = 'supports') {
 
     animateLayout(800, null, DEFAULT_WIDTH, DEFAULT_HEIGHT, customSizes);
 
-    // Frame all 25 cards cleanly between top header and bottom banner
-    const headerControls = document.querySelector(".header-controls");
-    const headerHeight = headerControls ? headerControls.getBoundingClientRect().height : 64;
+    // Frame all 25 cards cleanly between top bars and bottom banner
+    const headerHeight = getTopBarHeight();
     const topMargin = headerHeight + 22;
     const bottomMargin = 66;
     const sideMargin = 48;
@@ -907,5 +960,193 @@ export function toggleTop25View(mode = 'supports') {
         resetFocus();
     } else {
         showTop25Standards(mode);
+    }
+}
+
+export function filterByGradeDomain(grade = '', domain = '') {
+    if (!state.nodes.length || !state.simulation) return;
+
+    if (!grade) {
+        resetFocus();
+        return;
+    }
+
+    state.simulation.stop();
+    cancelPendingOverviewZoom();
+    hideTooltip();
+    clearTop25Mode();
+    clearColumnHeaders();
+
+    state.selectedGrade = grade;
+    state.selectedDomain = domain || '';
+    syncFiltersToSelection(grade, state.selectedDomain, '');
+
+    // Exit any expanded single-card state
+    state.nodes.forEach(n => {
+        n.isExpanded = false;
+        n.fx = n.x;
+        n.fy = n.y;
+    });
+
+    state.nodeGroup.select(".node-header").html(d => `
+        <span>${d.id}</span>
+        <span class="grade-badge">${d.grade}</span>
+    `);
+    state.nodeGroup.classed("is-expanded", false).classed("dimmed", false);
+    state.nodeGroup.select(".node-foreign-wrapper").style("width", null).style("height", null);
+    state.rects.classed("focused-node", false);
+    state.link.classed("dimmed", false);
+    state.expandedArea.html("");
+
+    const matchingNodes = state.nodes.filter(n =>
+        n.grade === grade && (!state.selectedDomain || n.domain === state.selectedDomain)
+    );
+    const matchingIds = new Set(matchingNodes.map(n => n.id));
+
+    const centerX = state.width / 2;
+    const centerY = state.height / 2;
+
+    let minX, maxX, minY, maxY;
+
+    if (!state.selectedDomain) {
+        // Grade / Course view: organize standards into Domain / ʻŌpaʻa columns with clickable headers
+        const orderedDomains = getDomainsForGrade(grade);
+        const colMap = new Map(orderedDomains.map(d => [d, []]));
+        matchingNodes.forEach(n => {
+            if (!colMap.has(n.domain)) colMap.set(n.domain, []);
+            colMap.get(n.domain).push(n);
+        });
+
+        const columns = Array.from(colMap.entries()).filter(([, list]) => list.length > 0);
+        columns.forEach(([, list]) => {
+            list.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+        });
+
+        const spacingX = DEFAULT_WIDTH + 76;
+        const spacingY = DEFAULT_HEIGHT + 34;
+        const maxRows = Math.max(1, ...columns.map(([, list]) => list.length));
+        const totalGridH = (maxRows - 1) * spacingY + DEFAULT_HEIGHT;
+        const startY = centerY - totalGridH / 2 + DEFAULT_HEIGHT / 2;
+        const colCount = columns.length;
+
+        const headerHeight = 52;
+        const headerGap = 22;
+        const headerLayer = state.g.append("g").attr("class", "column-headers-layer");
+
+        columns.forEach(([colDomain, list], colIdx) => {
+            const colX = centerX + (colIdx - (colCount - 1) / 2) * spacingX;
+            const headerY = startY - DEFAULT_HEIGHT / 2 - headerGap - headerHeight;
+
+            // Clickable Domain / ʻŌpaʻa header above each column
+            const fo = headerLayer.append("foreignObject")
+                .attr("x", colX - DEFAULT_WIDTH / 2)
+                .attr("y", headerY)
+                .attr("width", DEFAULT_WIDTH)
+                .attr("height", headerHeight);
+
+            fo.append("xhtml:div")
+                .attr("class", "column-domain-header")
+                .attr("title", `Filter to ${colDomain}`)
+                .html(`<span>${colDomain}</span><span class="column-domain-count">${list.length}</span>`)
+                .on("click", (event) => {
+                    event.stopPropagation();
+                    filterByGradeDomain(grade, colDomain);
+                });
+
+            list.forEach((n, rowIdx) => {
+                n.tx = colX;
+                n.ty = startY + rowIdx * spacingY;
+            });
+        });
+
+        const totalGridW = (colCount - 1) * spacingX + DEFAULT_WIDTH;
+        minX = centerX - totalGridW / 2;
+        maxX = centerX + totalGridW / 2;
+        minY = startY - DEFAULT_HEIGHT / 2 - headerGap - headerHeight;
+        maxY = startY + (maxRows - 1) * spacingY + DEFAULT_HEIGHT / 2;
+    } else {
+        // Single Domain / ʻŌpaʻa view: clean balanced grid of the matching standards
+        matchingNodes.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+        const count = matchingNodes.length;
+        const cols = count <= 3 ? Math.max(count, 1) : (count <= 4 ? 2 : (count <= 6 ? 3 : 4));
+        const rows = Math.ceil(count / cols);
+        const spacingX = DEFAULT_WIDTH + 72;
+        const spacingY = DEFAULT_HEIGHT + 52;
+
+        matchingNodes.forEach((n, idx) => {
+            const row = Math.floor(idx / cols);
+            const rowItems = Math.min(cols, count - row * cols);
+            const col = idx % cols;
+            n.tx = centerX + (col - (rowItems - 1) / 2) * spacingX;
+            n.ty = centerY + (row - (rows - 1) / 2) * spacingY;
+        });
+
+        const totalGridW = (Math.min(cols, count) - 1) * spacingX + DEFAULT_WIDTH;
+        const totalGridH = (rows - 1) * spacingY + DEFAULT_HEIGHT;
+        minX = centerX - totalGridW / 2;
+        maxX = centerX + totalGridW / 2;
+        minY = centerY - totalGridH / 2;
+        maxY = centerY + totalGridH / 2;
+    }
+
+    state.nodes.forEach(n => {
+        if (!matchingIds.has(n.id)) {
+            n.tx = centerX;
+            n.ty = centerY;
+        }
+        n.fx = n.tx;
+        n.fy = n.ty;
+    });
+
+    state.nodeGroup.classed("hidden-node", n => !matchingIds.has(n.id));
+    animateLayout(700);
+
+    // Frame all matching cards cleanly between the stacked top bars and bottom status pill
+    const topMargin = getTopBarHeight() + 26;
+    const bottomMargin = 68;
+    const sideMargin = 48;
+
+    const contentW = Math.max(maxX - minX, 1);
+    const contentH = Math.max(maxY - minY, 1);
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+
+    const availW = Math.max(state.width - sideMargin * 2, 300);
+    const availH = Math.max(state.height - topMargin - bottomMargin, 280);
+    const maxZoom = state.selectedDomain ? 1.15 : 1.0;
+    const scale = Math.max(0.2, Math.min(availW / contentW, availH / contentH, maxZoom));
+    const targetCenterY = topMargin + availH / 2;
+
+    const transform = d3.zoomIdentity
+        .translate(state.width / 2, targetCenterY)
+        .scale(scale)
+        .translate(-cx, -cy);
+
+    state.svg.transition()
+        .duration(700)
+        .ease(d3.easeCubicInOut)
+        .call(state.zoom.transform, transform);
+
+    // Show contextual status banner at bottom
+    const gradeColor = colors[grade] || '#2563eb';
+    const isHS = ['Geometry', 'Algebra 1', 'Algebra 2', 'Quantitative Reasoning'].includes(grade);
+    const count = matchingNodes.length;
+    if (!state.selectedDomain) {
+        setStatusBanner(
+            `<span class="inline-block w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:${gradeColor}"></span>` +
+            `<span><strong>${grade}</strong> · ${count} standard${count === 1 ? '' : 's'} · Choose ${isHS ? 'an ʻŌpaʻa' : 'a Domain'} or click any card to inspect</span>`
+        );
+    } else {
+        setStatusBanner(
+            `<span class="inline-block w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:${gradeColor}"></span>` +
+            `<span><strong>${grade}</strong> › ${state.selectedDomain} · ${count} standard${count === 1 ? '' : 's'} · Choose a Standard or click any card to inspect</span>`
+        );
+    }
+
+    if (window.MathJax && window.MathJax.typesetPromise) {
+        const visibleEls = state.nodeGroup.filter(d => matchingIds.has(d.id)).nodes();
+        if (visibleEls.length) {
+            MathJax.typesetPromise(visibleEls).catch(() => {});
+        }
     }
 }

@@ -1,4 +1,4 @@
-import { IMG_PREFIX, domainMap, gradeOrder, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=8';
+import { IMG_PREFIX, domainMap, gradeOrder, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=10';
 
 export function getGradeFromCode(code, gradeStr) {
     if (gradeStr) {

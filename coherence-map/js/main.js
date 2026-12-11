@@ -1,17 +1,19 @@
 import { state } from './state.js';
-import { colors, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=8';
-import { loadStandardsData } from './data.js?v=8';
+import { colors, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=10';
+import { loadStandardsData } from './data.js?v=10';
 import { 
     applyFilter, 
     resetFocus, 
     focusAndAlign, 
+    filterByGradeDomain,
     showTop25Standards,
     toggleTop25View,
     updateStyles, 
     showTooltip, 
     hideTooltip 
-} from './layout.js?v=8';
-import { initSearch } from './search.js?v=8';
+} from './layout.js?v=11';
+import { initSearch } from './search.js?v=10';
+import { initFilters } from './filters.js?v=10';
 
 // Expose global handlers so inline onclick attributes continue working
 window.focusAndAlign = focusAndAlign;
@@ -114,8 +116,33 @@ async function initApp() {
 
         state.simulation.on("tick", updateStyles);
 
-        // Initialize Search input
+        // Initialize Search input and cascading Grade/Domain/Standard dropdowns
         initSearch(focusAndAlign);
+        initFilters({
+            onGradeChange: (grade) => {
+                if (grade) {
+                    filterByGradeDomain(grade, '');
+                } else {
+                    resetFocus();
+                }
+            },
+            onDomainChange: (grade, domain) => {
+                if (grade) {
+                    filterByGradeDomain(grade, domain);
+                } else {
+                    resetFocus();
+                }
+            },
+            onStandardChange: (grade, domain, standardId) => {
+                if (standardId) {
+                    focusAndAlign(standardId);
+                } else if (grade) {
+                    filterByGradeDomain(grade, domain);
+                } else {
+                    resetFocus();
+                }
+            }
+        });
 
         // Hide loading overlay
         loadingOverlay.style.opacity = '0';
@@ -164,6 +191,8 @@ window.addEventListener('resize', () => {
         focusAndAlign(focused.id);
     } else if (state.top25Mode) {
         showTop25Standards(state.top25Mode);
+    } else if (state.selectedGrade) {
+        filterByGradeDomain(state.selectedGrade, state.selectedDomain);
     } else if (state.simulation) {
         state.simulation.force("center", d3.forceCenter(state.width / 2, state.height / 2)).alpha(0.3).restart();
     }

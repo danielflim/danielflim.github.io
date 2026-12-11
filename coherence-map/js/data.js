@@ -1,5 +1,5 @@
-import { MAPPING_URL, CONTENT_BASE_URL, CONTENT_SHEETS, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=8';
-import { getGradeFromCode, inferDomain, fixImagePaths } from './utils.js?v=8';
+import { MAPPING_URL, CONTENT_BASE_URL, CONTENT_SHEETS, DEFAULT_WIDTH, DEFAULT_HEIGHT } from './config.js?v=10';
+import { getGradeFromCode, inferDomain, fixImagePaths } from './utils.js?v=10';
 
 export async function loadStandardsData(onProgress) {
     if (onProgress) onProgress("Connecting to Database...");
