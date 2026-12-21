@@ -50,11 +50,6 @@ function useFallbackData(reason) {
             FilterFields: meta.filterFields
         };
     }).sort((a, b) => (a.Name || '').localeCompare(b.Name || '', undefined, { sensitivity: 'base' }));
-
-    const syncDot = document.getElementById('sync-dot');
-    const syncText = document.getElementById('sync-text');
-    if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-blue-500';
-    if (syncText) syncText.textContent = `Demo Mode (${allDatasets.length} datasets)`;
 }
 
 // Standardize properties to ensure exact property names
@@ -102,6 +97,8 @@ function sanitizeData(rawRows) {
             Standard: getValue('Standard') || 'None Specified',
             RowCount: rowCount,
             Type: getValue('Type'),
+            Subtype: getValue('Subtype', 'Sub-type', 'Sub Type'),
+            Research: getValue('Research'),
             Description: getValue('Description') || 'No description provided.',
             Questions: getValue('Questions'),
             Dictionary: dictStr,
@@ -117,17 +114,14 @@ function sanitizeData(rawRows) {
 
 // Fetch Google Sheet data using PapaParse
 function fetchSpreadsheetData() {
-    const syncDot = document.getElementById('sync-dot');
-    const syncText = document.getElementById('sync-text');
     const refreshIcon = document.getElementById('refresh-icon');
     const loadingSpinner = document.getElementById('loading-spinner');
     
     if (refreshIcon) refreshIcon.classList.add('fa-spin');
-    if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
-    if (syncText) syncText.textContent = 'Fetching sheet...';
     if (loadingSpinner) loadingSpinner.classList.remove('hidden');
 
-    Papa.parse(CSV_URL, {
+    const fetchUrl = `${CSV_URL}&_=${Date.now()}`;
+    Papa.parse(fetchUrl, {
         download: true,
         header: true,
         skipEmptyLines: true,
@@ -135,8 +129,6 @@ function fetchSpreadsheetData() {
             if (refreshIcon) refreshIcon.classList.remove('fa-spin');
             if (results.data && results.data.length > 0 && results.data[0].Name) {
                 allDatasets = sanitizeData(results.data);
-                if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-                if (syncText) syncText.textContent = `Live Google Sheet (${allDatasets.length} entries)`;
             } else {
                 console.warn('Google Sheet empty or inaccessible. Using fallback dataset.');
                 useFallbackData('Spreadsheet formatted or empty');

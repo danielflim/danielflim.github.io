@@ -10,69 +10,52 @@ function processDataAndRender() {
     handleSearchFilter();
 }
 
-// Populate Grade and Subject dropdowns dynamically based on dataset metadata
+// Populate Standards dropdown dynamically based on dataset metadata
 function populateFilterDropdowns() {
-    const gradeSelect = document.getElementById('grade-filter');
-    const subjectSelect = document.getElementById('subject-filter');
-    if (!gradeSelect || !subjectSelect) return;
+    const standardSelect = document.getElementById('standard-filter');
+    if (!standardSelect) return;
 
-    // Preserve current selections if any
-    const currentGrade = gradeSelect.value;
-    const currentSubject = subjectSelect.value;
+    // Preserve current selection if any
+    const currentStandard = standardSelect.value;
 
-    // Extract unique Grades (comma split)
-    const gradesSet = new Set();
+    // Extract unique Standards (comma split)
+    const standardsSet = new Set();
     allDatasets.forEach(d => {
-        if (d.Grade) {
-            d.Grade.split(',').forEach(g => {
-                const trimmed = g.trim();
-                if (trimmed) gradesSet.add(trimmed);
-            });
-        }
-    });
-
-    // Extract unique Subjects (comma split)
-    const subjectsSet = new Set();
-    allDatasets.forEach(d => {
-        if (d.Subject) {
-            d.Subject.split(',').forEach(s => {
+        if (d.Standard && d.Standard !== 'None Specified') {
+            d.Standard.split(',').forEach(s => {
                 const trimmed = s.trim();
-                if (trimmed) subjectsSet.add(trimmed);
+                if (trimmed && trimmed.toLowerCase() !== 'none specified') {
+                    standardsSet.add(trimmed);
+                }
             });
         }
     });
 
-    // Populate Grade Dropdown
-    gradeSelect.innerHTML = '<option value="">All Grades</option>';
-    Array.from(gradesSet).sort().forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g;
-        opt.textContent = g;
-        gradeSelect.appendChild(opt);
-    });
+    // Populate Standards Dropdown
+    standardSelect.innerHTML = '<option value="">All Standards</option>';
+    Array.from(standardsSet)
+        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+        .forEach(std => {
+            const opt = document.createElement('option');
+            opt.value = std;
+            opt.textContent = std;
+            standardSelect.appendChild(opt);
+        });
 
-    // Populate Subject Dropdown
-    subjectSelect.innerHTML = '<option value="">All Subjects</option>';
-    Array.from(subjectsSet).sort().forEach(s => {
-        const opt = document.createElement('option');
-        opt.value = s;
-        opt.textContent = s;
-        subjectSelect.appendChild(opt);
-    });
-
-    gradeSelect.value = currentGrade;
-    subjectSelect.value = currentSubject;
+    if (standardsSet.has(currentStandard)) {
+        standardSelect.value = currentStandard;
+    } else {
+        standardSelect.value = '';
+    }
 }
 
 // Main search and filter handler
 function handleSearchFilter() {
     const searchInput = document.getElementById('search-input');
     const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-    const gradeFilter = document.getElementById('grade-filter') ? document.getElementById('grade-filter').value : '';
-    const subjectFilter = document.getElementById('subject-filter') ? document.getElementById('subject-filter').value : '';
-    const rowsFilterEl = document.getElementById('rows-filter') || document.getElementById('size-filter');
-    const rowsFilter = rowsFilterEl ? rowsFilterEl.value : '';
-    const typeFilter = document.getElementById('type-filter') ? document.getElementById('type-filter').value : '';
+    const subtypeFilter = document.getElementById('subtype-filter') ? document.getElementById('subtype-filter').value : '';
+    const standardFilter = document.getElementById('standard-filter') ? document.getElementById('standard-filter').value : '';
+    const researchFilter = document.getElementById('research-filter') ? document.getElementById('research-filter').value : '';
 
     // Toggle clear search button visibility
     const clearBtn = document.getElementById('clear-search');
@@ -86,38 +69,42 @@ function handleSearchFilter() {
 
     // Filter implementation
     filteredDatasets = allDatasets.filter(item => {
-        // Search over Name, Grade, Subject, Type, Description
+        // Search over Name, Grade, Subject, Type, Subtype, Standard, Description
         const matchesSearch = !query || (
             (item.Name && item.Name.toLowerCase().includes(query)) ||
             (item.Grade && item.Grade.toLowerCase().includes(query)) ||
             (item.Subject && item.Subject.toLowerCase().includes(query)) ||
             (item.Type && item.Type.toLowerCase().includes(query)) ||
+            (item.Subtype && item.Subtype.toLowerCase().includes(query)) ||
+            (item.Standard && item.Standard.toLowerCase().includes(query)) ||
             (item.Description && item.Description.toLowerCase().includes(query))
         );
 
-        // Specific dropdown filters
-        const matchesGrade = !gradeFilter || (item.Grade && item.Grade.toLowerCase().includes(gradeFilter.toLowerCase()));
-        const matchesSubject = !subjectFilter || (item.Subject && item.Subject.toLowerCase().includes(subjectFilter.toLowerCase()));
-        
-        let matchesRows = true;
-        if (rowsFilter === 'under-500') {
-            matchesRows = typeof item.RowCount === 'number' && item.RowCount < 500;
-        } else if (rowsFilter === '500-5000') {
-            matchesRows = typeof item.RowCount === 'number' && item.RowCount >= 500 && item.RowCount <= 5000;
-        } else if (rowsFilter === 'over-5000') {
-            matchesRows = typeof item.RowCount === 'number' && item.RowCount > 5000;
-        }
+        // Specific dropdown filters (comma-delimited exact token match)
+        const matchesSubtype = !subtypeFilter || (
+            item.Subtype &&
+            item.Subtype.split(',').some(s => s.trim().toLowerCase() === subtypeFilter.toLowerCase())
+        );
 
-        const matchesType = !typeFilter || (item.Type && item.Type.toLowerCase() === typeFilter.toLowerCase());
+        const matchesStandard = !standardFilter || (
+            item.Standard &&
+            item.Standard.split(',').some(s => s.trim().toLowerCase() === standardFilter.toLowerCase())
+        );
 
-        return matchesSearch && matchesGrade && matchesSubject && matchesRows && matchesType;
+        const matchesResearch = !researchFilter || (
+            researchFilter === '1'
+                ? Number(String(item.Research ?? '').trim()) === 1
+                : String(item.Research ?? '').trim() === researchFilter
+        );
+
+        return matchesSearch && matchesSubtype && matchesStandard && matchesResearch;
     });
 
     // Update UI elements
     const resultsCountEl = document.getElementById('results-count');
     if (resultsCountEl) resultsCountEl.textContent = filteredDatasets.length;
     
-    const isFiltered = query !== '' || gradeFilter !== '' || subjectFilter !== '' || rowsFilter !== '' || typeFilter !== '';
+    const isFiltered = query !== '' || subtypeFilter !== '' || standardFilter !== '' || researchFilter !== '';
     const activeLabelEl = document.getElementById('filter-active-label');
     const resetBtnEl = document.getElementById('reset-filters-btn');
     if (activeLabelEl) activeLabelEl.classList.toggle('hidden', !isFiltered);
@@ -136,16 +123,14 @@ function clearSearch() {
 // Reset all search and filter dropdowns
 function resetAllFilters() {
     const searchInput = document.getElementById('search-input');
-    const gradeFilter = document.getElementById('grade-filter');
-    const subjectFilter = document.getElementById('subject-filter');
-    const rowsSelect = document.getElementById('rows-filter') || document.getElementById('size-filter');
-    const typeFilter = document.getElementById('type-filter');
+    const subtypeFilter = document.getElementById('subtype-filter');
+    const standardFilter = document.getElementById('standard-filter');
+    const researchFilter = document.getElementById('research-filter');
 
     if (searchInput) searchInput.value = '';
-    if (gradeFilter) gradeFilter.value = '';
-    if (subjectFilter) subjectFilter.value = '';
-    if (rowsSelect) rowsSelect.value = '';
-    if (typeFilter) typeFilter.value = '';
+    if (subtypeFilter) subtypeFilter.value = '';
+    if (standardFilter) standardFilter.value = '';
+    if (researchFilter) researchFilter.value = '';
     handleSearchFilter();
 }
 
