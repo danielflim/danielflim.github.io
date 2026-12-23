@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hawaiʻi Math Standards Crosswalk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-title-group">
+        <div class="eyebrow">CCSS &rarr; Hawaiʻi Common Core Math Standards</div>
+        <h1>Hawaiʻi High School Math Standards Crosswalk</h1>
+        <p class="subtitle">
+          Interactive alignment between Common Core domains, course/assessment impact tags
+          (<strong>A1</strong> Algebra 1, <strong>A2</strong> Algebra 2, <strong>G</strong> Geometry, <strong>SBA</strong> Assessment),
+          and Hawaiʻi standard descriptions, clarifications, and limitations.
+        </p>
+      </div>
+      <div class="header-meta">
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="source-links" id="source-links"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Math Subject Tabs">
+    <div class="container">
+      <div class="tabs-list" role="tablist" id="tabs-list"></div>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <section class="toolbar" aria-label="Filters and Controls">
+      <div class="toolbar-row">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M9 15.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm5-1.5 3.5 3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search CCSS code, domain, Hawaiʻi code, description, clarifications, or limitations…"
+            autocomplete="off"
+          />
+          <button type="button" id="clear-search" class="clear-btn" hidden aria-label="Clear search">&times;</button>
+        </div>
+
+        <label class="checkbox-pill" title="Search across all 5 subject tabs simultaneously">
+          <input type="checkbox" id="search-all-tabs" />
+          <span>All tabs</span>
+        </label>
+
+        <label class="checkbox-pill" title="Show only rows that map to at least one Hawaiʻi standard">
+          <input type="checkbox" id="mapped-only" />
+          <span>Mapped only</span>
+        </label>
+
+        <label class="checkbox-pill" title="Hide Clarifications and Limitations for a compact overview">
+          <input type="checkbox" id="compact-mode" />
+          <span>Compact</span>
+        </label>
+
+        <label class="checkbox-pill" title="Bold verbatim phrases shared between Common Core and Hawaiʻi standard descriptions">
+          <input type="checkbox" id="bold-shared" checked />
+          <span>Bold shared</span>
+        </label>
+
+        <button type="button" id="legend-toggle" class="legend-btn" aria-expanded="false" aria-controls="legend-panel">
+          <span class="legend-dots" aria-hidden="true">
+            <span class="dot dot-prioritize"></span>
+            <span class="dot dot-reduce"></span>
+            <span class="dot dot-eliminate"></span>
+          </span>
+          <span>Priority Key</span>
+        </button>
+      </div>
+
+      <div class="toolbar-row filter-row">
+        <div class="filter-group" role="group" aria-label="Filter by Affected Course or Assessment">
+          <span class="filter-label">Affected:</span>
+          <div class="chip-group" id="affected-chips">
+            <button type="button" class="chip active" data-affected="ALL">All</button>
+            <button type="button" class="chip" data-affected="A1" title="Algebra 1">A1</button>
+            <button type="button" class="chip" data-affected="A2" title="Algebra 2">A2</button>
+            <button type="button" class="chip" data-affected="G" title="Geometry">G</button>
+            <button type="button" class="chip" data-affected="SBA" title="Smarter Balanced Assessment">SBA</button>
+          </div>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter by Hawaiʻi Course">
+          <span class="filter-label">Hawaiʻi Course:</span>
+          <select id="course-filter" class="select-input" aria-label="Filter by Hawaiʻi Course">
+            <option value="ALL">All 4 Courses</option>
+          </select>
+        </div>
+
+        <div class="result-summary" id="result-summary"></div>
+      </div>
+
+      <div id="legend-panel" class="legend-panel" hidden>
+        <div class="legend-title">Tag Color Key (from Crosswalk Sheet)</div>
+        <div class="legend-grid" id="legend-grid"></div>
+      </div>
+    </section>
+
+    <nav class="domain-jump" id="domain-jump" aria-label="Jump to Domain"></nav>
+
+    <div id="tab-panel" role="tabpanel" class="standards-container"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Generated from the public CCSS Crosswalk &amp; Hawaiʻi Math Standards Google Sheets.</span>
+      <span id="generated-at"></span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
