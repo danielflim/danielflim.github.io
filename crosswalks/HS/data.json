@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T02:14:19.854509+00:00",
+  "generatedAt": "2026-12-29T23:34:12.752617+00:00",
   "sources": {
     "crosswalkUrl": "https://docs.google.com/spreadsheets/d/1srBoIemSGcnAoNXhvwgpSoDdB08VCVMp3qcyZWunVhw/edit?usp=sharing",
     "standardsUrl": "https://docs.google.com/spreadsheets/d/12ES2be6DsRcTh5i6nNQ_ZSBp-fbrnT11FKEpGbTgaRU/edit?usp=sharing"
@@ -37,6 +37,7 @@
     }
   ],
   "courses": [
+    "6-8",
     "Algebra 1 + Data Analytics",
     "Geometry + Probability",
     "Algebra 2",
@@ -45,10 +46,10 @@
   "stats": {
     "tabCount": 5,
     "totalRows": 203,
-    "mappedRows": 86,
-    "totalHawaiiReferences": 131,
-    "indexedHawaiiStandards": 111,
-    "missingReferences": 7
+    "mappedRows": 112,
+    "totalHawaiiReferences": 174,
+    "indexedHawaiiStandards": 188,
+    "missingReferences": 0
   },
   "tabs": [
     {
@@ -333,7 +334,23 @@
           "ccssDescription": "Define appropriate quantities for the purpose of descriptive modeling.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "QR.1.3",
+              "course": "Quantitative Reasoning",
+              "domain": "ʻŌpaʻa 1 - Developing Number Sense and Problem-Solving Skills",
+              "cluster": "Students develop strong number sense by learning to evaluate the reasonableness of solutions in both real-world and mathematical problems using context clues and estimation strategies. Through exploring ratios, proportions, percentages, and unit rates, they learn to make informed, practical decisions in complex situations. Converting units within and between measurement systems strengthens their ability to navigate diverse problem types with precision. By applying the properties and operations of various number systems—including understanding place value—they deepen their conceptual understanding of how numbers function across different contexts. This foundational number sense empowers students to think flexibly, reason logically, and apply mathematics meaningfully in their daily lives. Students solve real world problems catered to the career interests of students (nurses: dosage calculations, firefighters: fire burn rates, construction: scale drawings/conversions, etc.)",
+              "description": "Use dimensional analysis to reason about and perform unit conversions within and between measurement systems, ensuring accuracy and coherence in problem-solving.",
+              "clarifications": [
+                "Conversions are embedded in multi-step, multi-unit problems, and dimensional analysis in both the U.S. customary system and the metric system, as well as conversions within each system.",
+                "Use dimensional analysis as a tool for reasoning, not just for converting.",
+                "Elevate typical length/volume/mass units to include rates, densities, currency, and composite units."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 12,
@@ -349,7 +366,23 @@
           "ccssDescription": "Choose a level of accuracy appropriate to limitations on measurement when reporting quantities.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "QR.1.3",
+              "course": "Quantitative Reasoning",
+              "domain": "ʻŌpaʻa 1 - Developing Number Sense and Problem-Solving Skills",
+              "cluster": "Students develop strong number sense by learning to evaluate the reasonableness of solutions in both real-world and mathematical problems using context clues and estimation strategies. Through exploring ratios, proportions, percentages, and unit rates, they learn to make informed, practical decisions in complex situations. Converting units within and between measurement systems strengthens their ability to navigate diverse problem types with precision. By applying the properties and operations of various number systems—including understanding place value—they deepen their conceptual understanding of how numbers function across different contexts. This foundational number sense empowers students to think flexibly, reason logically, and apply mathematics meaningfully in their daily lives. Students solve real world problems catered to the career interests of students (nurses: dosage calculations, firefighters: fire burn rates, construction: scale drawings/conversions, etc.)",
+              "description": "Use dimensional analysis to reason about and perform unit conversions within and between measurement systems, ensuring accuracy and coherence in problem-solving.",
+              "clarifications": [
+                "Conversions are embedded in multi-step, multi-unit problems, and dimensional analysis in both the U.S. customary system and the metric system, as well as conversions within each system.",
+                "Use dimensional analysis as a tool for reasoning, not just for converting.",
+                "Elevate typical length/volume/mass units to include rates, densities, currency, and composite units."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 13,
@@ -392,7 +425,24 @@
           "ccssDescription": "Know there is a complex number i such that i^2 = –1, and every complex number has the form a + bi with a and b real.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A2.5.5",
+              "course": "Algebra 2",
+              "domain": "ʻŌpaʻa 5 - Exploring Quadratic Functions & Equations",
+              "cluster": "Students extend earlier understandings of the applications, behavior and manipulation of quadratic functions. They examine quadratic relationships in terms of inputs and outputs and think about how changes in one variable result in changes to the other. They graph quadratic functions by analyzing transformations of the basic function \\(f(x)=x^2\\) and interpret meanings of those transformations in terms of the quantities in the situation, and conversely, derive quadratic function equations from given graphs. Students apply quadratic functions to model real-world scenarios, translating contextual information into mathematical representations. Students flexibly solve quadratic equations algebraically using the quadratic formula and factoring, and make sense of solutions in terms of contexts. They use the discriminant to determine the number of real or complex solutions.",
+              "description": "Use the quadratic formula to solve quadratic equations with integer coefficients that have complex solutions. Write the complex solutions in the form \\(a+bi\\) for real numbers \\(a\\) and \\(b\\).",
+              "clarifications": [
+                "Use the definition of the imaginary unit \\(i\\) (i.e., \\(i^2 = -1\\)) to rewrite square roots with negative integer radicands.",
+                "When rewriting square roots, the radical expression should be rewritten so that the radicand does not contain perfect square factors."
+              ],
+              "limitations": [
+                "When using the quadratic formula, the resulting radicand should be a negative integer."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 15,
@@ -462,9 +512,48 @@
           ],
           "ccssCode": "N.CN.7",
           "ccssDescription": "Solve quadratic equations with real coefficients that have complex solutions.",
-          "ccssSharedSpans": [],
+          "ccssSharedSpans": [
+            [
+              0,
+              25
+            ],
+            [
+              36,
+              76
+            ]
+          ],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A2.5.5",
+              "course": "Algebra 2",
+              "domain": "ʻŌpaʻa 5 - Exploring Quadratic Functions & Equations",
+              "cluster": "Students extend earlier understandings of the applications, behavior and manipulation of quadratic functions. They examine quadratic relationships in terms of inputs and outputs and think about how changes in one variable result in changes to the other. They graph quadratic functions by analyzing transformations of the basic function \\(f(x)=x^2\\) and interpret meanings of those transformations in terms of the quantities in the situation, and conversely, derive quadratic function equations from given graphs. Students apply quadratic functions to model real-world scenarios, translating contextual information into mathematical representations. Students flexibly solve quadratic equations algebraically using the quadratic formula and factoring, and make sense of solutions in terms of contexts. They use the discriminant to determine the number of real or complex solutions.",
+              "description": "Use the quadratic formula to solve quadratic equations with integer coefficients that have complex solutions. Write the complex solutions in the form \\(a+bi\\) for real numbers \\(a\\) and \\(b\\).",
+              "clarifications": [
+                "Use the definition of the imaginary unit \\(i\\) (i.e., \\(i^2 = -1\\)) to rewrite square roots with negative integer radicands.",
+                "When rewriting square roots, the radical expression should be rewritten so that the radicand does not contain perfect square factors."
+              ],
+              "limitations": [
+                "When using the quadratic formula, the resulting radicand should be a negative integer."
+              ],
+              "found": true,
+              "sharedSpans": [
+                [
+                  29,
+                  54
+                ],
+                [
+                  68,
+                  108
+                ],
+                [
+                  120,
+                  137
+                ]
+              ]
+            }
+          ]
         },
         {
           "rowNumber": 21,
@@ -829,7 +918,38 @@
           "ccssDescription": "Use the structure of an expression to identify ways to rewrite it. For example, see x4 – y4 as (x2)2 – (y2)2, thus recognizing it as a difference of squares that can be factored as (x2 – y2)(x2 + y2).",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A1.5.5",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 5 - Exploring Quadratic Functions & Equations",
+              "cluster": "Students deepen their understanding of functions by studying quadratic functions. They analyze key features of graphs to describe the behavior of these functions and explore operations with polynomials—adding, subtracting, multiplying, and factoring polynomials of degree no more than two. Students solve quadratic equations using graphs, factoring, and the quadratic formula (limited to real solutions), and graph quadratic functions to strengthen their understanding of quadratic structure and behavior. Given data, students use technology to create quadratic functions and use those functions to estimate solutions to problems.",
+              "description": "Add, subtract, and multiply polynomials that result in polynomials of degree less than or equal to two.",
+              "clarifications": [
+                "Include difference of squares and perfect square trinomials.",
+                "Write answers in simplest form (i.e., like terms are combined, and terms are written in descending order).",
+                "As enrichment, sums/differences/products that result in polynomials of degree greater than two may be explored."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "A2.5.6",
+              "course": "Algebra 2",
+              "domain": "ʻŌpaʻa 5 - Exploring Quadratic Functions & Equations",
+              "cluster": "Students extend earlier understandings of the applications, behavior and manipulation of quadratic functions. They examine quadratic relationships in terms of inputs and outputs and think about how changes in one variable result in changes to the other. They graph quadratic functions by analyzing transformations of the basic function \\(f(x)=x^2\\) and interpret meanings of those transformations in terms of the quantities in the situation, and conversely, derive quadratic function equations from given graphs. Students apply quadratic functions to model real-world scenarios, translating contextual information into mathematical representations. Students flexibly solve quadratic equations algebraically using the quadratic formula and factoring, and make sense of solutions in terms of contexts. They use the discriminant to determine the number of real or complex solutions.",
+              "description": "Factor quadratic expressions with leading coefficient other than 1.",
+              "clarifications": [],
+              "limitations": [
+                "Quadratic expressions should be factorable over the integers with integer coefficients.",
+                "Quadratic expressions should be created to allow for factoring within a reasonable number of attempts, preventing excessive time spent on random guessing.",
+                "Factors should be linear terms with coefficients of 7 or less (i.e., \\(ax \\pm b\\) with \\(1 ≤ a, b ≤ 7\\))."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 7,
@@ -1111,7 +1231,37 @@
           "ccssDescription": "Identify zeros of polynomials when suitable factorizations are available, and use the zeros to construct a rough graph of the function defined by the polynomial.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A2.6.1",
+              "course": "Algebra 2",
+              "domain": "ʻŌpaʻa 6 - Investigating Polynomial Functions & Equations",
+              "cluster": "Students investigate and make sense of the applications, behavior and manipulation of polynomial functions. They examine polynomial relationships in terms of inputs and outputs and think about how changes in one variable result in changes to the other. They can explain the connection between factors, zeros, and graphical characteristics and identify real and complex roots from factored forms. They analyze end behavior from algebraic forms, and explain how polynomials of different degrees behave at extreme values. Utilizing technology, students graph polynomial functions, identifying real zeros, intervals of increase and decrease, and relative extrema. Students exhibit representational flexibility by using algebraic manipulations to rewrite polynomials in equivalent forms, including applying operations involving polynomial arithmetic, focusing on addition, subtraction, and multiplication, with results limited to degrees 3-5. A deeper exploration of mathematical models developed earlier in the course provides context for these mathematical concepts.",
+              "description": "Given a polynomial function in factored form, determine the real and complex zeros of the function.",
+              "clarifications": [],
+              "limitations": [
+                "Polynomial functions given in factored form should be products of linear and irreducible quadratic factors.",
+                "The zeros of the polynomial function should have multiplicity at most 1."
+              ],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "A2.6.2",
+              "course": "Algebra 2",
+              "domain": "ʻŌpaʻa 6 - Investigating Polynomial Functions & Equations",
+              "cluster": "Students investigate and make sense of the applications, behavior and manipulation of polynomial functions. They examine polynomial relationships in terms of inputs and outputs and think about how changes in one variable result in changes to the other. They can explain the connection between factors, zeros, and graphical characteristics and identify real and complex roots from factored forms. They analyze end behavior from algebraic forms, and explain how polynomials of different degrees behave at extreme values. Utilizing technology, students graph polynomial functions, identifying real zeros, intervals of increase and decrease, and relative extrema. Students exhibit representational flexibility by using algebraic manipulations to rewrite polynomials in equivalent forms, including applying operations involving polynomial arithmetic, focusing on addition, subtraction, and multiplication, with results limited to degrees 3-5. A deeper exploration of mathematical models developed earlier in the course provides context for these mathematical concepts.",
+              "description": "Determine the degree and sign of the leading coefficient for a polynomial expression; use covariational language to informally describe the end behavior of the function it defines.",
+              "clarifications": [
+                "Covariational language refers to the way we describe and reason about how two or more quantities change together. For example: “As \\(x\\) becomes very large and positive, \\(f(x)\\) becomes very large and negative.”"
+              ],
+              "limitations": [
+                "Technology should be used when graphing."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 15,
@@ -1476,9 +1626,35 @@
           "affected": [],
           "ccssCode": "A.REI.4",
           "ccssDescription": "Solve quadratic equations in one variable.",
-          "ccssSharedSpans": [],
+          "ccssSharedSpans": [
+            [
+              0,
+              25
+            ]
+          ],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A1.5.7",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 5 - Exploring Quadratic Functions & Equations",
+              "cluster": "Students deepen their understanding of functions by studying quadratic functions. They analyze key features of graphs to describe the behavior of these functions and explore operations with polynomials—adding, subtracting, multiplying, and factoring polynomials of degree no more than two. Students solve quadratic equations using graphs, factoring, and the quadratic formula (limited to real solutions), and graph quadratic functions to strengthen their understanding of quadratic structure and behavior. Given data, students use technology to create quadratic functions and use those functions to estimate solutions to problems.",
+              "description": "Solve quadratic equations with real solutions.",
+              "clarifications": [
+                "Methods for solving quadratics should include all of the following:<ul><li> By algebraic manipulation if the equation can be rewritten as \\(x^2 = k\\).</li><li>By algebraic manipulation using factoring and the zero-product property when the leading coefficient is one.</li><li>Using the quadratic formula (the formula is provided).</li></ul>"
+              ],
+              "limitations": [
+                "When using the quadratic formula, with real solutions (the formula is provided):<ul><li>Rewrite expressions so there is a single value in the radicand and in the denominator:<br/>For example, for the equation \\(x^2+4x-6=0\\), the solution \\(x = \\frac{-4 \\pm \\sqrt{4^2-4(1)(-6)}}{2(1)}\\) should be rewritten to \\(x = \\frac{-4 \\pm \\sqrt{40}}{2}\\). Any further equivalent forms (e.g., \\(x = \\frac{-4 \\pm 2\\sqrt{10}}{2} = -2 \\pm \\sqrt{10}\\)) following from this would also be acceptable, but not required.</li><li>Find approximate values for irrational solutions:<br/>For example, \\(x = \\frac{-4 \\pm \\sqrt{40}}{2}\\) is \\(x \\approx 1.16\\) or \\(x \\approx -5.16\\)</li></ul>"
+              ],
+              "found": true,
+              "sharedSpans": [
+                [
+                  0,
+                  25
+                ]
+              ]
+            }
+          ]
         },
         {
           "rowNumber": 27,
@@ -1557,7 +1733,7 @@
                 "Methods for solving quadratics should include all of the following:<ul><li> By algebraic manipulation if the equation can be rewritten as \\(x^2 = k\\).</li><li>By algebraic manipulation using factoring and the zero-product property when the leading coefficient is one.</li><li>Using the quadratic formula (the formula is provided).</li></ul>"
               ],
               "limitations": [
-                "When using the quadratic formula, with real solutions (the formula is provided):<ul><li>Rewrite expressions so there is a single value in the radicand and in the denominator:<br/>For example, For the equation \\(x^2+4x-6=0\\), the solution \\(x = \\frac{-4 \\pm \\sqrt{4^2-4(1)(-6)}}{2(1)}\\) should be rewritten to \\(x = \\frac{-4 \\pm \\sqrt{40}}{2}\\). Any further equivalent forms (e.g., \\(x = \\frac{-4 \\pm 2\\sqrt{10}}{2} = -2 \\pm \\sqrt{10}\\)) following from this would also be acceptable, but not required.</li><li>Find approximate values for irrational solutions:<br/>For example, \\(x = \\frac{-4 \\pm \\sqrt{40}}{2}\\) is \\(x \\approx 1.16\\) or \\(x \\approx -5.16\\)</li></ul>"
+                "When using the quadratic formula, with real solutions (the formula is provided):<ul><li>Rewrite expressions so there is a single value in the radicand and in the denominator:<br/>For example, for the equation \\(x^2+4x-6=0\\), the solution \\(x = \\frac{-4 \\pm \\sqrt{4^2-4(1)(-6)}}{2(1)}\\) should be rewritten to \\(x = \\frac{-4 \\pm \\sqrt{40}}{2}\\). Any further equivalent forms (e.g., \\(x = \\frac{-4 \\pm 2\\sqrt{10}}{2} = -2 \\pm \\sqrt{10}\\)) following from this would also be acceptable, but not required.</li><li>Find approximate values for irrational solutions:<br/>For example, \\(x = \\frac{-4 \\pm \\sqrt{40}}{2}\\) is \\(x \\approx 1.16\\) or \\(x \\approx -5.16\\)</li></ul>"
               ],
               "found": true,
               "sharedSpans": [
@@ -2156,9 +2332,9 @@
                 "Key features include the initial value (y-intercept), growth decay factor (base of the exponent) and end behavior."
               ],
               "limitations": [
-                "Avoid exponents with coefficients (example: \\(y=a \\cdot b^{2x})\\).",
+                "Avoid exponents with coefficients (e.g., \\(y=a \\cdot b^{2x})\\).",
                 "When given a graph, consecutive points should be identified.",
-                "Restrict data to regular intervals (example: hours, months, years) and whole number exponents."
+                "Restrict data to regular intervals (e.g., hours, months, years) and whole number exponents."
               ],
               "found": true,
               "sharedSpans": [
@@ -2511,7 +2687,35 @@
           "ccssDescription": "Graph linear and quadratic functions and show intercepts, maxima, and minima.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A1.5.2",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 5 - Exploring Quadratic Functions & Equations",
+              "cluster": "Students deepen their understanding of functions by studying quadratic functions. They analyze key features of graphs to describe the behavior of these functions and explore operations with polynomials—adding, subtracting, multiplying, and factoring polynomials of degree no more than two. Students solve quadratic equations using graphs, factoring, and the quadratic formula (limited to real solutions), and graph quadratic functions to strengthen their understanding of quadratic structure and behavior. Given data, students use technology to create quadratic functions and use those functions to estimate solutions to problems.",
+              "description": "Given a graph that models a quadratic relationship between two quantities, use key features to interpret the graphs in terms of the quantities.",
+              "clarifications": [
+                "Key features include x-intercept(s), y-intercept, domain, range, vertex, maximum/minimum value, axis of symmetry."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "A1.6.3",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 6 - Statistical Modeling with Regression Analysis",
+              "cluster": "Students are able to synthesize concepts found in all of the other big ideas to make sense of real-world data. Students will work with different types of data—linear, exponential, and quadratic—and develop mathematical models to represent them. They demonstrate a deep understanding of how functions help us describe, analyze, and predict real-world phenomena, and explain and justify their reasoning behind their models.",
+              "description": "For a function that models a linear, exponential, or quadratic relationship between two quantities, use key features to interpret the graphs and tables in terms of the quantities.",
+              "clarifications": [
+                "This standard may build upon the data or scenario used in A1.6.1 and A1.6.2.",
+                "Key features include: intercepts; intervals where the function is increasing, decreasing, positive, or negative; relative maximums and minimums; symmetries; and end behavior."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 11,
@@ -2653,7 +2857,24 @@
           "ccssDescription": "(+) Graph rational functions, identifying zeros and asymptotes when suitable factorizations are available, and showing end behavior.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A2.7.1",
+              "course": "Algebra 2",
+              "domain": "ʻŌpaʻa 7 - Introducing Rational Functions",
+              "cluster": "Students investigate and make sense of the applications, behavior and manipulation of simple rational functions. They examine those relationships in terms of inputs and outputs and think about how changes in one variable result in changes to the other. Students use both context and algebra to establish the function’s domain and identify vertical asymptotes, and demonstrate insight into the restrictions and behaviors of these functions. Students apply rational functions as models of real-world scenarios, strengthening their understanding of these functions, including inversely proportional relationships.",
+              "description": "Determine the domain of a simple rational function and the vertical asymptote of its corresponding graph.",
+              "clarifications": [
+                "When stating the domain, responses should be presented in both exclusionary (e.g., \\(x \\ne 2\\)) and inequality (e.g., \\(x<2\\) or \\(x>2\\)) forms.",
+                "When stating the vertical asymptote, an equation of the form \\(x = h\\) should be used, rather than a single number corresponding to the \\(x\\)-value of the vertical asymptote."
+              ],
+              "limitations": [
+                "A simple rational function is a non-zero function where the numerator is constant or linear, the denominator is linear, and the numerator and denominator have no common factors."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 14,
@@ -2784,7 +3005,26 @@
           "ccssDescription": "Use the properties of exponents to interpret expressions for exponential functions. For example, identify percent rate of change in functions such as y = (1.02)t, y = (0.97)t, y = (1.01)12t, y = (1.2)t/10, and classify them as representing exponential growth or decay.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A1.4.4",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 4 - Representing and Using Exponential Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining exponential functions characterized by a constant ratio between successive values. They analyze key features of graphs to interpret the behavior of exponential growth and decay. Students also apply the properties of integer exponents to generate equivalent expressions. Students construct exponential functions from data, verbal descriptions, or graphs, and use these functions to estimate real-world solutions for a variety of inputs and outputs.",
+              "description": "Given a context or graph of an exponential relationship between two variables, determine and interpret the key features and write an equation for the exponential function.",
+              "clarifications": [
+                "Write equations in the form \\(y=a \\cdot b^x\\) where \\(a\\) = initial value (when \\(x=0\\)) and \\(b\\) = base.",
+                "Key features include the initial value (y-intercept), growth decay factor (base of the exponent) and end behavior."
+              ],
+              "limitations": [
+                "Avoid exponents with coefficients (e.g., \\(y=a \\cdot b^{2x})\\).",
+                "When given a graph, consecutive points should be identified.",
+                "Restrict data to regular intervals (e.g., hours, months, years) and whole number exponents."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 18,
@@ -2990,7 +3230,70 @@
           "ccssDescription": "Determine an explicit expression, a recursive process, or steps for calculation from a context.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A1.3.2",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 3 - Representing and Using Linear Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining linear functions characterized by a constant rate of change. They deepen their understanding of algebraic equivalence by using numeric, graphical, and symbolic representations to verify or refute equivalence statements as it pertains to linear functions. Students recognize that an equation poses a question, and its solution is the value that makes the statement true. Building on this, they explore linear inequalities and represent them in the coordinate plane. Students analyze and create linear systems to model real-world situations, find solutions, and interpret those solutions in context.",
+              "description": "Create an equation that represents a linear relationship between two quantities.",
+              "clarifications": [
+                "Write an equation for a linear function given:<ul><li>a verbal description between two quantities.</li><li>the coordinates of a point and the rate of change.</li><li>the coordinates of two points.</li><li>the graph of the function.</li></ul>"
+              ],
+              "limitations": [
+                "Does not include equations for vertical lines, since this section focuses on linear functions."
+              ],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "A1.4.4",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 4 - Representing and Using Exponential Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining exponential functions characterized by a constant ratio between successive values. They analyze key features of graphs to interpret the behavior of exponential growth and decay. Students also apply the properties of integer exponents to generate equivalent expressions. Students construct exponential functions from data, verbal descriptions, or graphs, and use these functions to estimate real-world solutions for a variety of inputs and outputs.",
+              "description": "Given a context or graph of an exponential relationship between two variables, determine and interpret the key features and write an equation for the exponential function.",
+              "clarifications": [
+                "Write equations in the form \\(y=a \\cdot b^x\\) where \\(a\\) = initial value (when \\(x=0\\)) and \\(b\\) = base.",
+                "Key features include the initial value (y-intercept), growth decay factor (base of the exponent) and end behavior."
+              ],
+              "limitations": [
+                "Avoid exponents with coefficients (e.g., \\(y=a \\cdot b^{2x})\\).",
+                "When given a graph, consecutive points should be identified.",
+                "Restrict data to regular intervals (e.g., hours, months, years) and whole number exponents."
+              ],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "A1.5.1",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 5 - Exploring Quadratic Functions & Equations",
+              "cluster": "Students deepen their understanding of functions by studying quadratic functions. They analyze key features of graphs to describe the behavior of these functions and explore operations with polynomials—adding, subtracting, multiplying, and factoring polynomials of degree no more than two. Students solve quadratic equations using graphs, factoring, and the quadratic formula (limited to real solutions), and graph quadratic functions to strengthen their understanding of quadratic structure and behavior. Given data, students use technology to create quadratic functions and use those functions to estimate solutions to problems.",
+              "description": "Choose and fit a quadratic function to given data using technology and justify the selected model based on the quantities in the given context; use that model to solve problems in the context of the data.",
+              "clarifications": [
+                "Provide example data sets to explore possible quadratic relationships using technology. Domain and range should be considered in terms of context."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "A2.5.3",
+              "course": "Algebra 2",
+              "domain": "ʻŌpaʻa 5 - Exploring Quadratic Functions & Equations",
+              "cluster": "Students extend earlier understandings of the applications, behavior and manipulation of quadratic functions. They examine quadratic relationships in terms of inputs and outputs and think about how changes in one variable result in changes to the other. They graph quadratic functions by analyzing transformations of the basic function \\(f(x)=x^2\\) and interpret meanings of those transformations in terms of the quantities in the situation, and conversely, derive quadratic function equations from given graphs. Students apply quadratic functions to model real-world scenarios, translating contextual information into mathematical representations. Students flexibly solve quadratic equations algebraically using the quadratic formula and factoring, and make sense of solutions in terms of contexts. They use the discriminant to determine the number of real or complex solutions.",
+              "description": "Create a quadratic function in vertex form to model an appropriate contextual scenario, given a verbal description. Interpret the parameters of the function in terms of the context.",
+              "clarifications": [
+                "Verbal descriptions might include scenarios involving projectiles.",
+                "When interpreting parameters, address whether there is a relative maximum or minimum (sign of \\(a\\)), and the meaning of the vertex in context (values of \\(h\\) and \\(k\\))."
+              ],
+              "limitations": [
+                "Apply only to \\(f(x)=x^2\\), which yields \\(f(x)=a(x-h)^2+k\\)."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 21,
@@ -3021,7 +3324,21 @@
           "ccssDescription": "(+) Compose functions. For example, if T(y) is the temperature in the atmosphere as a function of height, and h(t) is the height of a weather balloon as a function of time, then T(h(t)) is the temperature at the location of the weather balloon as a function of time.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A2.6.4",
+              "course": "Algebra 2",
+              "domain": "ʻŌpaʻa 6 - Investigating Polynomial Functions & Equations",
+              "cluster": "Students investigate and make sense of the applications, behavior and manipulation of polynomial functions. They examine polynomial relationships in terms of inputs and outputs and think about how changes in one variable result in changes to the other. They can explain the connection between factors, zeros, and graphical characteristics and identify real and complex roots from factored forms. They analyze end behavior from algebraic forms, and explain how polynomials of different degrees behave at extreme values. Utilizing technology, students graph polynomial functions, identifying real zeros, intervals of increase and decrease, and relative extrema. Students exhibit representational flexibility by using algebraic manipulations to rewrite polynomials in equivalent forms, including applying operations involving polynomial arithmetic, focusing on addition, subtraction, and multiplication, with results limited to degrees 3-5. A deeper exploration of mathematical models developed earlier in the course provides context for these mathematical concepts.",
+              "description": "Add, subtract, and multiply two polynomials, with results limited to degree 3-5.",
+              "clarifications": [],
+              "limitations": [
+                "In Algebra 1 + Data Analytics, polynomial addition, subtraction, and multiplication are limited to results of degree 0-2."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 23,
@@ -3293,9 +3610,118 @@
           ],
           "ccssCode": "F.LE.1.a",
           "ccssDescription": "Prove that linear functions grow by equal differences over equal intervals, and that exponential functions grow by equal factors over equal intervals.",
-          "ccssSharedSpans": [],
+          "ccssSharedSpans": [
+            [
+              11,
+              27
+            ],
+            [
+              85,
+              106
+            ]
+          ],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A1.3.3",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 3 - Representing and Using Linear Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining linear functions characterized by a constant rate of change. They deepen their understanding of algebraic equivalence by using numeric, graphical, and symbolic representations to verify or refute equivalence statements as it pertains to linear functions. Students recognize that an equation poses a question, and its solution is the value that makes the statement true. Building on this, they explore linear inequalities and represent them in the coordinate plane. Students analyze and create linear systems to model real-world situations, find solutions, and interpret those solutions in context.",
+              "description": "Graph linear functions expressed symbolically and show key features of the graph, by hand or using technology. Interpret key features in terms of quantities in a context.",
+              "clarifications": [
+                "Identify the domain and range of a function given as a graph and/or context.",
+                "When describing the domain and range, create verbal descriptions that include types of numbers (whole, integers, rational) in which the scenario makes sense.",
+                "Identify the intercepts, end behavior, initial value, rate of change from the graph and interpret the meaning of those key features within the given context."
+              ],
+              "limitations": [
+                "When describing possible values within context, such as the number of weeks: <ul><li>The possible quantities within the context should be described using phrases such as:<ul><li>the number of weeks are whole numbers greater than or equal to zero</li><li>\\(w\\) is the number of weeks, \\(w \\ge 0\\)</li></ul></li><li>Descriptions of possible quantities within the context do not require more formalized notation such as: <ul><li>set notation (e.g., \\(\\{w: w \\ge 0, w \\in \\text{whole numbers}\\}\\))</li><li>interval notation (e.g., \\([0, +\\infty)\\))</li></ul></li></ul>"
+              ],
+              "found": true,
+              "sharedSpans": [
+                [
+                  6,
+                  22
+                ]
+              ]
+            },
+            {
+              "code": "A1.3.4",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 3 - Representing and Using Linear Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining linear functions characterized by a constant rate of change. They deepen their understanding of algebraic equivalence by using numeric, graphical, and symbolic representations to verify or refute equivalence statements as it pertains to linear functions. Students recognize that an equation poses a question, and its solution is the value that makes the statement true. Building on this, they explore linear inequalities and represent them in the coordinate plane. Students analyze and create linear systems to model real-world situations, find solutions, and interpret those solutions in context.",
+              "description": "Compare properties of two linear functions each represented in a different way (algebraically, graphically, numerically in tables, or by verbal descriptions).",
+              "clarifications": [
+                "Highlight the use of key features particularly initial value, rate of change when analyzing the linear functions.",
+                "Emphasize use of function notation."
+              ],
+              "limitations": [
+                "Does not include equations for vertical lines, since this section focuses on linear functions.",
+                "Focus on slope-intercept form."
+              ],
+              "found": true,
+              "sharedSpans": [
+                [
+                  26,
+                  42
+                ]
+              ]
+            },
+            {
+              "code": "A1.4.2",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 4 - Representing and Using Exponential Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining exponential functions characterized by a constant ratio between successive values. They analyze key features of graphs to interpret the behavior of exponential growth and decay. Students also apply the properties of integer exponents to generate equivalent expressions. Students construct exponential functions from data, verbal descriptions, or graphs, and use these functions to estimate real-world solutions for a variety of inputs and outputs.",
+              "description": "Distinguish between situations that can be modeled with linear and exponential functions.",
+              "clarifications": [
+                "Provide example data sets to explore possible linear or exponential relationships using technology.",
+                "Data sets with no correlation are allowed."
+              ],
+              "limitations": [
+                "Use simple, clean patterns where the data clearly exhibits a constant rate (linear) or constant ratio (exponential)."
+              ],
+              "found": true,
+              "sharedSpans": [
+                [
+                  67,
+                  88
+                ]
+              ]
+            },
+            {
+              "code": "A1.4.3",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 4 - Representing and Using Exponential Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining exponential functions characterized by a constant ratio between successive values. They analyze key features of graphs to interpret the behavior of exponential growth and decay. Students also apply the properties of integer exponents to generate equivalent expressions. Students construct exponential functions from data, verbal descriptions, or graphs, and use these functions to estimate real-world solutions for a variety of inputs and outputs.",
+              "description": "Choose and fit an exponential function to given data using technology and justify the selected model based on the quantities in the given context; use that model to solve problems in the context of the data.",
+              "clarifications": [
+                "Provide example data sets to explore possible linear or exponential relationships of the form \\(f(x)=a \\cdot b^x\\) using technology.",
+                "Interpret the values of \\(a\\) and \\(b\\) in the equation \\(f(x)=a \\cdot b^x\\) in context."
+              ],
+              "limitations": [
+                "Functions should be of the form \\(f(x)=a \\cdot b^x\\) with no transformations of this function (no reflections or translations)."
+              ],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "A1.4.4",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 4 - Representing and Using Exponential Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining exponential functions characterized by a constant ratio between successive values. They analyze key features of graphs to interpret the behavior of exponential growth and decay. Students also apply the properties of integer exponents to generate equivalent expressions. Students construct exponential functions from data, verbal descriptions, or graphs, and use these functions to estimate real-world solutions for a variety of inputs and outputs.",
+              "description": "Given a context or graph of an exponential relationship between two variables, determine and interpret the key features and write an equation for the exponential function.",
+              "clarifications": [
+                "Write equations in the form \\(y=a \\cdot b^x\\) where \\(a\\) = initial value (when \\(x=0\\)) and \\(b\\) = base.",
+                "Key features include the initial value (y-intercept), growth decay factor (base of the exponent) and end behavior."
+              ],
+              "limitations": [
+                "Avoid exponents with coefficients (e.g., \\(y=a \\cdot b^{2x})\\).",
+                "When given a graph, consecutive points should be identified.",
+                "Restrict data to regular intervals (e.g., hours, months, years) and whole number exponents."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 34,
@@ -3311,7 +3737,25 @@
           "ccssDescription": "Recognize situations in which one quantity changes at a constant rate per unit interval relative to another.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A1.3.3",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 3 - Representing and Using Linear Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining linear functions characterized by a constant rate of change. They deepen their understanding of algebraic equivalence by using numeric, graphical, and symbolic representations to verify or refute equivalence statements as it pertains to linear functions. Students recognize that an equation poses a question, and its solution is the value that makes the statement true. Building on this, they explore linear inequalities and represent them in the coordinate plane. Students analyze and create linear systems to model real-world situations, find solutions, and interpret those solutions in context.",
+              "description": "Graph linear functions expressed symbolically and show key features of the graph, by hand or using technology. Interpret key features in terms of quantities in a context.",
+              "clarifications": [
+                "Identify the domain and range of a function given as a graph and/or context.",
+                "When describing the domain and range, create verbal descriptions that include types of numbers (whole, integers, rational) in which the scenario makes sense.",
+                "Identify the intercepts, end behavior, initial value, rate of change from the graph and interpret the meaning of those key features within the given context."
+              ],
+              "limitations": [
+                "When describing possible values within context, such as the number of weeks: <ul><li>The possible quantities within the context should be described using phrases such as:<ul><li>the number of weeks are whole numbers greater than or equal to zero</li><li>\\(w\\) is the number of weeks, \\(w \\ge 0\\)</li></ul></li><li>Descriptions of possible quantities within the context do not require more formalized notation such as: <ul><li>set notation (e.g., \\(\\{w: w \\ge 0, w \\in \\text{whole numbers}\\}\\))</li><li>interval notation (e.g., \\([0, +\\infty)\\))</li></ul></li></ul>"
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 35,
@@ -3327,7 +3771,26 @@
           "ccssDescription": "Recognize situations in which a quantity grows or decays by a constant percent rate per unit interval relative to another.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A1.4.4",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 4 - Representing and Using Exponential Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining exponential functions characterized by a constant ratio between successive values. They analyze key features of graphs to interpret the behavior of exponential growth and decay. Students also apply the properties of integer exponents to generate equivalent expressions. Students construct exponential functions from data, verbal descriptions, or graphs, and use these functions to estimate real-world solutions for a variety of inputs and outputs.",
+              "description": "Given a context or graph of an exponential relationship between two variables, determine and interpret the key features and write an equation for the exponential function.",
+              "clarifications": [
+                "Write equations in the form \\(y=a \\cdot b^x\\) where \\(a\\) = initial value (when \\(x=0\\)) and \\(b\\) = base.",
+                "Key features include the initial value (y-intercept), growth decay factor (base of the exponent) and end behavior."
+              ],
+              "limitations": [
+                "Avoid exponents with coefficients (e.g., \\(y=a \\cdot b^{2x})\\).",
+                "When given a graph, consecutive points should be identified.",
+                "Restrict data to regular intervals (e.g., hours, months, years) and whole number exponents."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 36,
@@ -3348,7 +3811,39 @@
           "ccssDescription": "Construct linear and exponential functions, including arithmetic and geometric sequences, given a graph, a description of a relationship, or two input-output pairs (include reading these from a table).",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A1.3.2",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 3 - Representing and Using Linear Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining linear functions characterized by a constant rate of change. They deepen their understanding of algebraic equivalence by using numeric, graphical, and symbolic representations to verify or refute equivalence statements as it pertains to linear functions. Students recognize that an equation poses a question, and its solution is the value that makes the statement true. Building on this, they explore linear inequalities and represent them in the coordinate plane. Students analyze and create linear systems to model real-world situations, find solutions, and interpret those solutions in context.",
+              "description": "Create an equation that represents a linear relationship between two quantities.",
+              "clarifications": [
+                "Write an equation for a linear function given:<ul><li>a verbal description between two quantities.</li><li>the coordinates of a point and the rate of change.</li><li>the coordinates of two points.</li><li>the graph of the function.</li></ul>"
+              ],
+              "limitations": [
+                "Does not include equations for vertical lines, since this section focuses on linear functions."
+              ],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "A1.4.6",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 4 - Representing and Using Exponential Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining exponential functions characterized by a constant ratio between successive values. They analyze key features of graphs to interpret the behavior of exponential growth and decay. Students also apply the properties of integer exponents to generate equivalent expressions. Students construct exponential functions from data, verbal descriptions, or graphs, and use these functions to estimate real-world solutions for a variety of inputs and outputs.",
+              "description": "Given two ordered pairs in an exponential relationship context, write an algebraic function to represent that relationship.",
+              "clarifications": [
+                "Determine the growth/decay factor from two points obtained from a graph, table, or context. Equations for functions are explicit in the form \\(f(x)=a \\cdot b^x\\).",
+                "The input values should be consecutive and all coordinates provided should be rational numbers."
+              ],
+              "limitations": [
+                "Does not include the symbolic form for recursive form: e.g., \\(f(0)=2\\) and \\(f(x)=3 \\cdot f(x-1)\\)."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 37,
@@ -3362,9 +3857,47 @@
           ],
           "ccssCode": "F.LE.3",
           "ccssDescription": "Observe using graphs and tables that a quantity increasing exponentially eventually exceeds a quantity increasing linearly, quadratically, or (more generally) as a polynomial function.",
-          "ccssSharedSpans": [],
+          "ccssSharedSpans": [
+            [
+              14,
+              31
+            ]
+          ],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A1.6.1",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 6 - Statistical Modeling with Regression Analysis",
+              "cluster": "Students are able to synthesize concepts found in all of the other big ideas to make sense of real-world data. Students will work with different types of data—linear, exponential, and quadratic—and develop mathematical models to represent them. They demonstrate a deep understanding of how functions help us describe, analyze, and predict real-world phenomena, and explain and justify their reasoning behind their models.",
+              "description": "Choose and fit a linear, exponential, or quadratic function to given data using technology and justify the selected model based on the quantities in the given context.",
+              "clarifications": [
+                "Use technology to compute the coefficients of determination of linear, exponential, or quadratic fits. Compare the correlation coefficients to choose a model."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "A1.6.3",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 6 - Statistical Modeling with Regression Analysis",
+              "cluster": "Students are able to synthesize concepts found in all of the other big ideas to make sense of real-world data. Students will work with different types of data—linear, exponential, and quadratic—and develop mathematical models to represent them. They demonstrate a deep understanding of how functions help us describe, analyze, and predict real-world phenomena, and explain and justify their reasoning behind their models.",
+              "description": "For a function that models a linear, exponential, or quadratic relationship between two quantities, use key features to interpret the graphs and tables in terms of the quantities.",
+              "clarifications": [
+                "This standard may build upon the data or scenario used in A1.6.1 and A1.6.2.",
+                "Key features include: intercepts; intervals where the function is increasing, decreasing, positive, or negative; relative maximums and minimums; symmetries; and end behavior."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": [
+                [
+                  134,
+                  151
+                ]
+              ]
+            }
+          ]
         },
         {
           "rowNumber": 38,
@@ -3443,7 +3976,39 @@
           "ccssDescription": "Interpret the parameters in a linear or exponential function in terms of a context.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A1.3.3",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 3 - Representing and Using Linear Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining linear functions characterized by a constant rate of change. They deepen their understanding of algebraic equivalence by using numeric, graphical, and symbolic representations to verify or refute equivalence statements as it pertains to linear functions. Students recognize that an equation poses a question, and its solution is the value that makes the statement true. Building on this, they explore linear inequalities and represent them in the coordinate plane. Students analyze and create linear systems to model real-world situations, find solutions, and interpret those solutions in context.",
+              "description": "Graph linear functions expressed symbolically and show key features of the graph, by hand or using technology. Interpret key features in terms of quantities in a context.",
+              "clarifications": [
+                "Identify the domain and range of a function given as a graph and/or context.",
+                "When describing the domain and range, create verbal descriptions that include types of numbers (whole, integers, rational) in which the scenario makes sense.",
+                "Identify the intercepts, end behavior, initial value, rate of change from the graph and interpret the meaning of those key features within the given context."
+              ],
+              "limitations": [
+                "When describing possible values within context, such as the number of weeks: <ul><li>The possible quantities within the context should be described using phrases such as:<ul><li>the number of weeks are whole numbers greater than or equal to zero</li><li>\\(w\\) is the number of weeks, \\(w \\ge 0\\)</li></ul></li><li>Descriptions of possible quantities within the context do not require more formalized notation such as: <ul><li>set notation (e.g., \\(\\{w: w \\ge 0, w \\in \\text{whole numbers}\\}\\))</li><li>interval notation (e.g., \\([0, +\\infty)\\))</li></ul></li></ul>"
+              ],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "A1.4.5",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 4 - Representing and Using Exponential Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining exponential functions characterized by a constant ratio between successive values. They analyze key features of graphs to interpret the behavior of exponential growth and decay. Students also apply the properties of integer exponents to generate equivalent expressions. Students construct exponential functions from data, verbal descriptions, or graphs, and use these functions to estimate real-world solutions for a variety of inputs and outputs.",
+              "description": "Graph exponential functions expressed symbolically and show key features of the graph, by hand or using technology for more complicated cases. Interpret key features in terms of quantities in a context.",
+              "clarifications": [
+                "The equation for the exponential function should be given, and should be in the form \\(f(x)=a \\cdot b^x\\).",
+                "Key features include y-intercept, common factor (i.e., ratio or rate of growth/decay), domain, range, and end behavior."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 40,
@@ -3699,7 +4264,48 @@
           "ccssDescription": "Know precise definitions of angle, circle, perpendicular line, parallel line, and line segment, based on the undefined notions of point, line, distance along a line, and distance around a circular arc.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "G.2.1",
+              "course": "Geometry + Probability",
+              "domain": "ʻŌpaʻa 2 - Constructing and Applying Arguments About Lines and Triangles",
+              "cluster": "Students construct and communicate geometric arguments through proofs, logical reasoning, and geometric/spatial/visual understanding. They demonstrate representational flexibility by translating between visual diagrams, symbolic notation, and verbal descriptions of geometric relationships. They construct arguments using visualizable relationships between geometric figures, such as lines and angle measures. They demonstrate strong reasoning and sensemaking as they apply theorems and justify arguments related to triangles to solve problems. They use technological tools to enhance understanding and problem-solving and to support their work when appropriate.",
+              "description": "Construct and prove relationships between parallel and perpendicular lines using coordinate geometry.",
+              "clarifications": [
+                "Construct parallel and perpendicular lines through a given point, as well as perpendicular and angle bisectors.",
+                "Use coordinate geometry to show that two lines are parallel or perpendicular by comparing their slopes, and apply this information to solve problems."
+              ],
+              "limitations": [
+                "Equations should be written in slope-intercept form."
+              ],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "8.G.3",
+              "course": "6-8",
+              "domain": "Geometry",
+              "cluster": "Solve real-world and mathematical problems involving angle measurements.",
+              "description": "Identify supplementary, complementary, vertical, and adjacent angles.",
+              "clarifications": [],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "8.G.6",
+              "course": "6-8",
+              "domain": "Geometry",
+              "cluster": "Solve real-world and mathematical problems involving sectors and arc length.",
+              "description": "Understand the relationship between the area of the circle and a sector.",
+              "clarifications": [],
+              "limitations": [
+                "See cluster-level limitations above."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 7,
@@ -3799,9 +4405,46 @@
           ],
           "ccssCode": "G.CO.4",
           "ccssDescription": "Develop definitions of rotations, reflections, and translations in terms of angles, circles, perpendicular lines, parallel lines, and line segments.",
-          "ccssSharedSpans": [],
+          "ccssSharedSpans": [
+            [
+              23,
+              63
+            ]
+          ],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "8.G.1",
+              "course": "6-8",
+              "domain": "Geometry",
+              "cluster": "Understand congruence and similarity using manipulatives or geometry software.",
+              "description": "Describe the properties of rigid transformations (rotations, reflections, and translations) and non-rigid transformations (dilations).",
+              "clarifications": [],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": [
+                [
+                  50,
+                  90
+                ]
+              ]
+            },
+            {
+              "code": "G.3.1",
+              "course": "Geometry + Probability",
+              "domain": "ʻŌpaʻa 3 - Exploring and Applying Rigid Motion Transformations and Congruence",
+              "cluster": "Students continue to use geometric figures as a foundation for sharpening their own sensemaking, reasoning, and construction of viable arguments. They define congruence in terms of rigid transformations (translations, rotations, and reflections) and apply that definition to create mathematical arguments, solve problems, and explore situations. They explore and analyze various forms of symmetry, including reflective and rotational symmetry, and how these relate to transformations. Students use multiple representations to describe congruence, using visual, algebraic, and coordinate-based methods. They use technology to foster their own sensemaking as they dynamically examine and reason logically about geometric transformations.",
+              "description": "Develop and apply definitions of translations, rotations and reflections of geometric figures.",
+              "clarifications": [
+                "Perform a reflection about a specific line.",
+                "Perform a rotation about a specified point.",
+                "Perform a translation."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 10,
@@ -3817,7 +4460,41 @@
           "ccssDescription": "Given a geometric figure and a rotation, reflection, or translation, draw the transformed figure using, e.g., graph paper, tracing paper, or geometry software. Specify a sequence of transformations that will carry a given figure onto another.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "G.3.3",
+              "course": "Geometry + Probability",
+              "domain": "ʻŌpaʻa 3 - Exploring and Applying Rigid Motion Transformations and Congruence",
+              "cluster": "Students continue to use geometric figures as a foundation for sharpening their own sensemaking, reasoning, and construction of viable arguments. They define congruence in terms of rigid transformations (translations, rotations, and reflections) and apply that definition to create mathematical arguments, solve problems, and explore situations. They explore and analyze various forms of symmetry, including reflective and rotational symmetry, and how these relate to transformations. Students use multiple representations to describe congruence, using visual, algebraic, and coordinate-based methods. They use technology to foster their own sensemaking as they dynamically examine and reason logically about geometric transformations.",
+              "description": "Use rigid motions to show that two figures are congruent.",
+              "clarifications": [
+                "Compare transformations that use rigid and non-rigid motion.",
+                "Use definitions to identify lines and points of symmetry and angles of rotation to map a figure onto itself.",
+                "Explain triangle congruence (ASA, SAS, and SSS) using rigid motion transformations."
+              ],
+              "limitations": [
+                "Proficiency is demonstrated by reasoning through and explaining how rigid motions justify triangle congruence. Formal two-column proofs are optional."
+              ],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "G.4.3",
+              "course": "Geometry + Probability",
+              "domain": "ʻŌpaʻa 4 - Exploring and Applying Similarity Transformations and Triangle Similarity",
+              "cluster": "Students define similarity in terms of combinations of rigid transformations paired with dilations. They move between different ways of visualizing and expressing similarity (e.g., diagrams, coordinates, symbolic notation), and articulate the key differences and similarities between rigid and similarity transformations. Students determine whether two given figures are similar using properties of dilations and the center and scale factor. They use technology to explore and reason logically about geometric transformations.",
+              "description": "Use congruence and similarity criteria for triangles to solve problems and to prove relationships in geometric figures.",
+              "clarifications": [
+                "Determine unknown lengths of segments of geometric figures and apply concepts of congruence and similarity to determine measures and solve problems.",
+                "Know that a line parallel to one side of a triangle that intersects the other two sides divides those two sides proportionally and use that knowledge to find unknown values."
+              ],
+              "limitations": [
+                "Proficiency is demonstrated by reasoning through and explaining how rigid motions and/or similarity transformations justify triangle congruence and similarity. Formal two-column proofs are optional."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 11,
@@ -4370,7 +5047,22 @@
           "ccssDescription": "Explain and use the relationship between the sine and cosine of complementary angles.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "G.5.1",
+              "course": "Geometry + Probability",
+              "domain": "ʻŌpaʻa 5 - Exploring and Applying Right Triangle Trigonometric Ratios",
+              "cluster": "Building on their previous knowledge of triangles, students explore right triangle trigonometry, focusing on trigonometric ratios as properties of angles in a triangle. They use these ratios, along with the Pythagorean Theorem, to solve problems in both real-world and mathematical contexts. Further, they derive the equation of a circle given its center and radius, demonstrating a connection between the Pythagorean Theorem and the algebraic representation of circles.",
+              "description": "Use trigonometric ratios to find unknown values in right triangles.",
+              "clarifications": [
+                "Use the lengths of the sides of a triangle and the relationship between the sine and cosine of complementary angles to find one given the other.",
+                "Explain why trigonometric ratios remain constant in right triangles with the same angles, regardless of the size of those triangles."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 28,
@@ -5022,7 +5714,30 @@
           "ccssDescription": "Represent data with plots on the real number line (dot plots, histograms, and box plots).",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "QR.4.3",
+              "course": "Quantitative Reasoning",
+              "domain": "ʻŌpaʻa 4 - Exploring and Analyzing Descriptive Statistics",
+              "cluster": "Through analyzing data, modeling patterns, and exploring distributions and relationships, students will be able to gain essential knowledge that drives informed decision-making. Students will explore graphs and data in the real world and be asked questions like “what do you wonder?” or “what’s going on in this graph?”. As students wonder about data, they will develop a deeper understanding of information that is conveyed. Students will gather reliable, unbiased data and make valid conclusions about a larger population. Students will use technology to construct graphical representations of numerical data.",
+              "description": "Distinguish between quantitative and qualitative data and determine appropriate methods of analysis and visual representation based on the nature of the data.",
+              "clarifications": [
+                "Identify whether a variable is quantitative (numerical) or qualitative (categorical).",
+                "Describe how to summarize and visualize each type appropriately (e.g., bar charts for categorical data and dot plots, histograms, box plots for numerical).",
+                "Interpret features such as center, spread, shape (symmetry, skewness), and the presence of outliers in visual representations (e.g., dot plots, histograms, box plots).",
+                "Discussions should include which statistical measures (e.g., mean, median, mode) are applicable to each data type.",
+                "Data sets should range in size (<10 to >100) so the best type of visualization can be determined for different scenarios."
+              ],
+              "limitations": [
+                "The use of statistical computing software (e.g., R or Python) is not expected, though calculators and/or spreadsheets may be used.",
+                "Focus remains on univariate data; analysis of multivariate data is not required.",
+                "Choosing appropriate graph types should not be dependent on shape or measures of spread.",
+                "Inferential methods (e.g., hypothesis testing for proportions or means) are not required."
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 4,
@@ -5038,44 +5753,16 @@
           "ccssDescription": "Use statistics appropriate to the shape of the data distribution to compare center (median, mean) and spread (interquartile range, standard deviation) of two or more different data sets.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
-        },
-        {
-          "rowNumber": 5,
-          "domain": "Interpreting Categorical And Quantitative Data",
-          "affected": [
-            {
-              "tag": "A1",
-              "level": "prioritize",
-              "color": "#34A853"
-            },
-            {
-              "tag": "SBA",
-              "level": "reduce",
-              "color": "#FF9900"
-            }
-          ],
-          "ccssCode": "S.ID.3",
-          "ccssDescription": "Interpret differences in shape, center, and spread in the context of the data sets, accounting for possible effects of extreme data points (outliers).",
-          "ccssSharedSpans": [],
-          "isNew": false,
           "hawaiiStandards": [
             {
-              "code": "QR.4.2",
-              "course": "Quantitative Reasoning",
-              "domain": "ʻŌpaʻa 4 - Exploring and Analyzing Descriptive Statistics",
-              "cluster": "Through analyzing data, modeling patterns, and exploring distributions and relationships, students will be able to gain essential knowledge that drives informed decision-making. Students will explore graphs and data in the real world and be asked questions like “what do you wonder?” or “what’s going on in this graph?”. As students wonder about data, they will develop a deeper understanding of information that is conveyed. Students will gather reliable, unbiased data and make valid conclusions about a larger population. Students will use technology to construct graphical representations of numerical data.",
-              "description": "Analyze and interpret the variability of a data set by selecting and justifying the appropriate measure(s) of spread.",
-              "clarifications": [
-                "Calculate and interpret range and standard deviation and understand what these measures say about consistency and variability in data.",
-                "Standard deviation should be conceptually understood as the average distance from the mean.",
-                "If calculating standard deviation by hand, do so only for data sets < 5 for the purpose of understanding where the value comes from.",
-                "Visual displays (especially box plots) should be used to support interpretation of spread.",
-                "Allow for multiple methods for defining outliers, allowing an analysis of how outliers impact variability and select appropriate measures of spread."
-              ],
+              "code": "7.DL.3",
+              "course": "6-8",
+              "domain": "Data Literacy: Statistics and Probability",
+              "cluster": "Represent and interpret comparative inferences about two populations.",
+              "description": "Informally assess the degree of visual overlap of two numerical data distributions with similar variabilities, measuring the difference between the centers by expressing it as a multiple of a measure of variability (range and IQR).",
+              "clarifications": [],
               "limitations": [
-                "The derivation of standard deviation formulas is not required.",
-                "Variance may be introduced for context but not emphasized in calculation."
+                "See cluster-level limitation above."
               ],
               "found": true,
               "sharedSpans": []
@@ -5101,28 +5788,50 @@
               ],
               "found": true,
               "sharedSpans": []
+            }
+          ]
+        },
+        {
+          "rowNumber": 5,
+          "domain": "Interpreting Categorical And Quantitative Data",
+          "affected": [
+            {
+              "tag": "A1",
+              "level": "prioritize",
+              "color": "#34A853"
             },
             {
-              "code": "QR.4.4",
-              "course": null,
-              "domain": "",
-              "cluster": "",
-              "description": "",
-              "clarifications": [],
-              "limitations": [],
-              "sharedSpans": [],
-              "found": false
-            },
+              "tag": "SBA",
+              "level": "reduce",
+              "color": "#FF9900"
+            }
+          ],
+          "ccssCode": "S.ID.3",
+          "ccssDescription": "Interpret differences in shape, center, and spread in the context of the data sets, accounting for possible effects of extreme data points (outliers).",
+          "ccssSharedSpans": [],
+          "isNew": false,
+          "hawaiiStandards": [
             {
-              "code": "QR.4.5",
-              "course": null,
-              "domain": "",
-              "cluster": "",
-              "description": "",
-              "clarifications": [],
-              "limitations": [],
-              "sharedSpans": [],
-              "found": false
+              "code": "QR.4.3",
+              "course": "Quantitative Reasoning",
+              "domain": "ʻŌpaʻa 4 - Exploring and Analyzing Descriptive Statistics",
+              "cluster": "Through analyzing data, modeling patterns, and exploring distributions and relationships, students will be able to gain essential knowledge that drives informed decision-making. Students will explore graphs and data in the real world and be asked questions like “what do you wonder?” or “what’s going on in this graph?”. As students wonder about data, they will develop a deeper understanding of information that is conveyed. Students will gather reliable, unbiased data and make valid conclusions about a larger population. Students will use technology to construct graphical representations of numerical data.",
+              "description": "Distinguish between quantitative and qualitative data and determine appropriate methods of analysis and visual representation based on the nature of the data.",
+              "clarifications": [
+                "Identify whether a variable is quantitative (numerical) or qualitative (categorical).",
+                "Describe how to summarize and visualize each type appropriately (e.g., bar charts for categorical data and dot plots, histograms, box plots for numerical).",
+                "Interpret features such as center, spread, shape (symmetry, skewness), and the presence of outliers in visual representations (e.g., dot plots, histograms, box plots).",
+                "Discussions should include which statistical measures (e.g., mean, median, mode) are applicable to each data type.",
+                "Data sets should range in size (<10 to >100) so the best type of visualization can be determined for different scenarios."
+              ],
+              "limitations": [
+                "The use of statistical computing software (e.g., R or Python) is not expected, though calculators and/or spreadsheets may be used.",
+                "Focus remains on univariate data; analysis of multivariate data is not required.",
+                "Choosing appropriate graph types should not be dependent on shape or measures of spread.",
+                "Inferential methods (e.g., hypothesis testing for proportions or means) are not required."
+              ],
+              "found": true,
+              "sharedSpans": []
             }
           ]
         },
@@ -5154,9 +5863,73 @@
           ],
           "ccssCode": "S.ID.5",
           "ccssDescription": "Summarize categorical data for two categories in two-way frequency tables. Interpret relative frequencies in the context of the data (including joint, marginal, and conditional relative frequencies). Recognize possible associations and trends in the data.",
-          "ccssSharedSpans": [],
+          "ccssSharedSpans": [
+            [
+              10,
+              26
+            ],
+            [
+              85,
+              105
+            ],
+            [
+              177,
+              197
+            ]
+          ],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "8.DL.4",
+              "course": "6-8",
+              "domain": "Data Literacy: Statistics and Probability",
+              "cluster": "Represent and interpret patterns of association in bivariate data.",
+              "description": "Understand that patterns of association can also be seen in bivariate categorical data by displaying frequencies and relative frequencies in a two-way table.",
+              "clarifications": [],
+              "limitations": [
+                "Not required to create a two-way frequency table from scratch."
+              ],
+              "found": true,
+              "sharedSpans": [
+                [
+                  70,
+                  86
+                ],
+                [
+                  117,
+                  137
+                ]
+              ]
+            },
+            {
+              "code": "G.7.1",
+              "course": "Geometry + Probability",
+              "domain": "ʻŌpaʻa 7 - Understanding and Applying Probability",
+              "cluster": "Students extend their learning of area and volume to provide the groundwork for probability. They use these same geometric measures to determine the likelihood of events, shifting from counting discrete outcomes to understanding continuous possibilities through geometric probability. Students develop a conceptual understanding of probability through exploratory simulations of contextual scenarios (including technology). Students focus on understanding solutions to draw meaningful conclusions from data sets to bridge between experimental and theoretical probability. To create sample spaces, they use modeling strategies and apply probabilistic reasoning to interpret the results. They explore independence and conditional probability and develop representational flexibility by translating between different representations (e.g., tables, graphs, equations, simulations).",
+              "description": "Use simulations to estimate probabilities.",
+              "clarifications": [
+                "Determine the likelihood of an event occurring (on scale of 0 to 1).",
+                "Understand that the experimental probability gets closer to the actual probability as the number of trials increases."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            },
+            {
+              "code": "QR.5.1",
+              "course": "Quantitative Reasoning",
+              "domain": "ʻŌpaʻa 5 - Calculating and Interpreting Probability",
+              "cluster": "Students will understand the likelihood of outcomes and the foundation for making inferences from data. Students will develop an idea of randomness and uncertainty in data, quantify the likelihood of events, and make connections between independence, mutual exclusivity, and conditional probability. Students will utilize visual and numerical representations to understand relationships among data. They will calculate expected value and evaluate its meaning in real life and its role in decision making.",
+              "description": "Apply fundamental set-theoretic concepts to represent, analyze, and interpret relationships among sets and events using symbolic notation, tables, and quantitative representations, and use these relationships to draw justified conclusions.",
+              "clarifications": [
+                "Analyze and apply set relationships (unions, intersections, complements, and subsets) using set notation, Venn diagrams, and contextual examples.",
+                "Use two-way or frequency tables to organize categorical data and analyze relationships between two variables."
+              ],
+              "limitations": [],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 8,
@@ -5376,7 +6149,25 @@
           "ccssDescription": "Interpret the slope (rate of change) and the intercept (constant term) of a linear model in the context of the data.",
           "ccssSharedSpans": [],
           "isNew": false,
-          "hawaiiStandards": []
+          "hawaiiStandards": [
+            {
+              "code": "A1.3.3",
+              "course": "Algebra 1 + Data Analytics",
+              "domain": "ʻŌpaʻa 3 - Representing and Using Linear Functions & Equations",
+              "cluster": "Students extend their understanding of functions by examining linear functions characterized by a constant rate of change. They deepen their understanding of algebraic equivalence by using numeric, graphical, and symbolic representations to verify or refute equivalence statements as it pertains to linear functions. Students recognize that an equation poses a question, and its solution is the value that makes the statement true. Building on this, they explore linear inequalities and represent them in the coordinate plane. Students analyze and create linear systems to model real-world situations, find solutions, and interpret those solutions in context.",
+              "description": "Graph linear functions expressed symbolically and show key features of the graph, by hand or using technology. Interpret key features in terms of quantities in a context.",
+              "clarifications": [
+                "Identify the domain and range of a function given as a graph and/or context.",
+                "When describing the domain and range, create verbal descriptions that include types of numbers (whole, integers, rational) in which the scenario makes sense.",
+                "Identify the intercepts, end behavior, initial value, rate of change from the graph and interpret the meaning of those key features within the given context."
+              ],
+              "limitations": [
+                "When describing possible values within context, such as the number of weeks: <ul><li>The possible quantities within the context should be described using phrases such as:<ul><li>the number of weeks are whole numbers greater than or equal to zero</li><li>\\(w\\) is the number of weeks, \\(w \\ge 0\\)</li></ul></li><li>Descriptions of possible quantities within the context do not require more formalized notation such as: <ul><li>set notation (e.g., \\(\\{w: w \\ge 0, w \\in \\text{whole numbers}\\}\\))</li><li>interval notation (e.g., \\([0, +\\infty)\\))</li></ul></li></ul>"
+              ],
+              "found": true,
+              "sharedSpans": []
+            }
+          ]
         },
         {
           "rowNumber": 13,
@@ -5977,7 +6768,7 @@
           "ccssSharedSpans": [
             [
               18,
-              32
+              53
             ]
           ],
           "isNew": false,
@@ -6004,15 +6795,32 @@
               ]
             },
             {
-              "code": "QR.5.4",
-              "course": null,
-              "domain": "",
-              "cluster": "",
-              "description": "",
-              "clarifications": [],
-              "limitations": [],
-              "sharedSpans": [],
-              "found": false
+              "code": "QR.5.3",
+              "course": "Quantitative Reasoning",
+              "domain": "ʻŌpaʻa 5 - Calculating and Interpreting Probability",
+              "cluster": "Students will understand the likelihood of outcomes and the foundation for making inferences from data. Students will develop an idea of randomness and uncertainty in data, quantify the likelihood of events, and make connections between independence, mutual exclusivity, and conditional probability. Students will utilize visual and numerical representations to understand relationships among data. They will calculate expected value and evaluate its meaning in real life and its role in decision making.",
+              "description": "Compute expected value and analyze variability of a random variable to draw conclusions about mathematical fairness, payoff, and risk.",
+              "clarifications": [
+                "Expected value should be introduced as a weighted average of outcomes, calculated as the sum of \\((\\text{value} \\times \\text{probability})\\) in the context of repeated trials or decision-making.",
+                "Recognize that expected value represents a long-run average, not a guaranteed result.",
+                "Use expected value to evaluate whether a game is “fair” (i.e., expected value is zero) or to compare different options in a decision.",
+                "Discussions should connect mathematical results to real-life implications (e.g., risk, utility, long-term gain or loss) using real-world scenarios like games of chance, insurance, investments, contests, or GPA."
+              ],
+              "limitations": [
+                "Focus should remain on discrete outcomes and probabilities (e.g., games, payouts, lottery scenarios).",
+                "No calculus or integration required for expected value of continuous distributions."
+              ],
+              "found": true,
+              "sharedSpans": [
+                [
+                  8,
+                  22
+                ],
+                [
+                  47,
+                  67
+                ]
+              ]
             }
           ]
         },
@@ -6062,15 +6870,23 @@
               "sharedSpans": []
             },
             {
-              "code": "QR.5.5",
-              "course": null,
-              "domain": "",
-              "cluster": "",
-              "description": "",
-              "clarifications": [],
-              "limitations": [],
-              "sharedSpans": [],
-              "found": false
+              "code": "QR.5.3",
+              "course": "Quantitative Reasoning",
+              "domain": "ʻŌpaʻa 5 - Calculating and Interpreting Probability",
+              "cluster": "Students will understand the likelihood of outcomes and the foundation for making inferences from data. Students will develop an idea of randomness and uncertainty in data, quantify the likelihood of events, and make connections between independence, mutual exclusivity, and conditional probability. Students will utilize visual and numerical representations to understand relationships among data. They will calculate expected value and evaluate its meaning in real life and its role in decision making.",
+              "description": "Compute expected value and analyze variability of a random variable to draw conclusions about mathematical fairness, payoff, and risk.",
+              "clarifications": [
+                "Expected value should be introduced as a weighted average of outcomes, calculated as the sum of \\((\\text{value} \\times \\text{probability})\\) in the context of repeated trials or decision-making.",
+                "Recognize that expected value represents a long-run average, not a guaranteed result.",
+                "Use expected value to evaluate whether a game is “fair” (i.e., expected value is zero) or to compare different options in a decision.",
+                "Discussions should connect mathematical results to real-life implications (e.g., risk, utility, long-term gain or loss) using real-world scenarios like games of chance, insurance, investments, contests, or GPA."
+              ],
+              "limitations": [
+                "Focus should remain on discrete outcomes and probabilities (e.g., games, payouts, lottery scenarios).",
+                "No calculus or integration required for expected value of continuous distributions."
+              ],
+              "found": true,
+              "sharedSpans": []
             }
           ]
         },
@@ -6084,15 +6900,23 @@
           "isNew": false,
           "hawaiiStandards": [
             {
-              "code": "QR.5.5",
-              "course": null,
-              "domain": "",
-              "cluster": "",
-              "description": "",
-              "clarifications": [],
-              "limitations": [],
-              "sharedSpans": [],
-              "found": false
+              "code": "QR.5.3",
+              "course": "Quantitative Reasoning",
+              "domain": "ʻŌpaʻa 5 - Calculating and Interpreting Probability",
+              "cluster": "Students will understand the likelihood of outcomes and the foundation for making inferences from data. Students will develop an idea of randomness and uncertainty in data, quantify the likelihood of events, and make connections between independence, mutual exclusivity, and conditional probability. Students will utilize visual and numerical representations to understand relationships among data. They will calculate expected value and evaluate its meaning in real life and its role in decision making.",
+              "description": "Compute expected value and analyze variability of a random variable to draw conclusions about mathematical fairness, payoff, and risk.",
+              "clarifications": [
+                "Expected value should be introduced as a weighted average of outcomes, calculated as the sum of \\((\\text{value} \\times \\text{probability})\\) in the context of repeated trials or decision-making.",
+                "Recognize that expected value represents a long-run average, not a guaranteed result.",
+                "Use expected value to evaluate whether a game is “fair” (i.e., expected value is zero) or to compare different options in a decision.",
+                "Discussions should connect mathematical results to real-life implications (e.g., risk, utility, long-term gain or loss) using real-world scenarios like games of chance, insurance, investments, contests, or GPA."
+              ],
+              "limitations": [
+                "Focus should remain on discrete outcomes and probabilities (e.g., games, payouts, lottery scenarios).",
+                "No calculus or integration required for expected value of continuous distributions."
+              ],
+              "found": true,
+              "sharedSpans": []
             }
           ]
         },
@@ -6106,15 +6930,23 @@
           "isNew": false,
           "hawaiiStandards": [
             {
-              "code": "QR.5.5",
-              "course": null,
-              "domain": "",
-              "cluster": "",
-              "description": "",
-              "clarifications": [],
-              "limitations": [],
-              "sharedSpans": [],
-              "found": false
+              "code": "QR.5.3",
+              "course": "Quantitative Reasoning",
+              "domain": "ʻŌpaʻa 5 - Calculating and Interpreting Probability",
+              "cluster": "Students will understand the likelihood of outcomes and the foundation for making inferences from data. Students will develop an idea of randomness and uncertainty in data, quantify the likelihood of events, and make connections between independence, mutual exclusivity, and conditional probability. Students will utilize visual and numerical representations to understand relationships among data. They will calculate expected value and evaluate its meaning in real life and its role in decision making.",
+              "description": "Compute expected value and analyze variability of a random variable to draw conclusions about mathematical fairness, payoff, and risk.",
+              "clarifications": [
+                "Expected value should be introduced as a weighted average of outcomes, calculated as the sum of \\((\\text{value} \\times \\text{probability})\\) in the context of repeated trials or decision-making.",
+                "Recognize that expected value represents a long-run average, not a guaranteed result.",
+                "Use expected value to evaluate whether a game is “fair” (i.e., expected value is zero) or to compare different options in a decision.",
+                "Discussions should connect mathematical results to real-life implications (e.g., risk, utility, long-term gain or loss) using real-world scenarios like games of chance, insurance, investments, contests, or GPA."
+              ],
+              "limitations": [
+                "Focus should remain on discrete outcomes and probabilities (e.g., games, payouts, lottery scenarios).",
+                "No calculus or integration required for expected value of continuous distributions."
+              ],
+              "found": true,
+              "sharedSpans": []
             }
           ]
         },
@@ -6134,15 +6966,23 @@
           "isNew": false,
           "hawaiiStandards": [
             {
-              "code": "QR.5.5",
-              "course": null,
-              "domain": "",
-              "cluster": "",
-              "description": "",
-              "clarifications": [],
-              "limitations": [],
-              "sharedSpans": [],
-              "found": false
+              "code": "QR.5.3",
+              "course": "Quantitative Reasoning",
+              "domain": "ʻŌpaʻa 5 - Calculating and Interpreting Probability",
+              "cluster": "Students will understand the likelihood of outcomes and the foundation for making inferences from data. Students will develop an idea of randomness and uncertainty in data, quantify the likelihood of events, and make connections between independence, mutual exclusivity, and conditional probability. Students will utilize visual and numerical representations to understand relationships among data. They will calculate expected value and evaluate its meaning in real life and its role in decision making.",
+              "description": "Compute expected value and analyze variability of a random variable to draw conclusions about mathematical fairness, payoff, and risk.",
+              "clarifications": [
+                "Expected value should be introduced as a weighted average of outcomes, calculated as the sum of \\((\\text{value} \\times \\text{probability})\\) in the context of repeated trials or decision-making.",
+                "Recognize that expected value represents a long-run average, not a guaranteed result.",
+                "Use expected value to evaluate whether a game is “fair” (i.e., expected value is zero) or to compare different options in a decision.",
+                "Discussions should connect mathematical results to real-life implications (e.g., risk, utility, long-term gain or loss) using real-world scenarios like games of chance, insurance, investments, contests, or GPA."
+              ],
+              "limitations": [
+                "Focus should remain on discrete outcomes and probabilities (e.g., games, payouts, lottery scenarios).",
+                "No calculus or integration required for expected value of continuous distributions."
+              ],
+              "found": true,
+              "sharedSpans": []
             }
           ]
         },
