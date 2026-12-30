@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T23:34:12.752617+00:00",
+  "generatedAt": "2026-12-30T00:05:55.248542+00:00",
   "sources": {
     "crosswalkUrl": "https://docs.google.com/spreadsheets/d/1srBoIemSGcnAoNXhvwgpSoDdB08VCVMp3qcyZWunVhw/edit?usp=sharing",
     "standardsUrl": "https://docs.google.com/spreadsheets/d/12ES2be6DsRcTh5i6nNQ_ZSBp-fbrnT11FKEpGbTgaRU/edit?usp=sharing"
@@ -47,7 +47,7 @@
     "tabCount": 5,
     "totalRows": 203,
     "mappedRows": 112,
-    "totalHawaiiReferences": 174,
+    "totalHawaiiReferences": 172,
     "indexedHawaiiStandards": 188,
     "missingReferences": 0
   },
@@ -6608,25 +6608,6 @@
               ],
               "found": true,
               "sharedSpans": []
-            },
-            {
-              "code": "QR.5.3",
-              "course": "Quantitative Reasoning",
-              "domain": "ʻŌpaʻa 5 - Calculating and Interpreting Probability",
-              "cluster": "Students will understand the likelihood of outcomes and the foundation for making inferences from data. Students will develop an idea of randomness and uncertainty in data, quantify the likelihood of events, and make connections between independence, mutual exclusivity, and conditional probability. Students will utilize visual and numerical representations to understand relationships among data. They will calculate expected value and evaluate its meaning in real life and its role in decision making.",
-              "description": "Compute expected value and analyze variability of a random variable to draw conclusions about mathematical fairness, payoff, and risk.",
-              "clarifications": [
-                "Expected value should be introduced as a weighted average of outcomes, calculated as the sum of \\((\\text{value} \\times \\text{probability})\\) in the context of repeated trials or decision-making.",
-                "Recognize that expected value represents a long-run average, not a guaranteed result.",
-                "Use expected value to evaluate whether a game is “fair” (i.e., expected value is zero) or to compare different options in a decision.",
-                "Discussions should connect mathematical results to real-life implications (e.g., risk, utility, long-term gain or loss) using real-world scenarios like games of chance, insurance, investments, contests, or GPA."
-              ],
-              "limitations": [
-                "Focus should remain on discrete outcomes and probabilities (e.g., games, payouts, lottery scenarios).",
-                "No calculus or integration required for expected value of continuous distributions."
-              ],
-              "found": true,
-              "sharedSpans": []
             }
           ]
         },
@@ -6663,25 +6644,6 @@
                 "Events should involve finite, countable outcomes (e.g., dice, spinners, card draws) rather than continuous probability distributions.",
                 "Formal proofs or advanced symbolic probability notation are not required for probability.",
                 "Bayes’ Theorem is not required."
-              ],
-              "found": true,
-              "sharedSpans": []
-            },
-            {
-              "code": "QR.5.3",
-              "course": "Quantitative Reasoning",
-              "domain": "ʻŌpaʻa 5 - Calculating and Interpreting Probability",
-              "cluster": "Students will understand the likelihood of outcomes and the foundation for making inferences from data. Students will develop an idea of randomness and uncertainty in data, quantify the likelihood of events, and make connections between independence, mutual exclusivity, and conditional probability. Students will utilize visual and numerical representations to understand relationships among data. They will calculate expected value and evaluate its meaning in real life and its role in decision making.",
-              "description": "Compute expected value and analyze variability of a random variable to draw conclusions about mathematical fairness, payoff, and risk.",
-              "clarifications": [
-                "Expected value should be introduced as a weighted average of outcomes, calculated as the sum of \\((\\text{value} \\times \\text{probability})\\) in the context of repeated trials or decision-making.",
-                "Recognize that expected value represents a long-run average, not a guaranteed result.",
-                "Use expected value to evaluate whether a game is “fair” (i.e., expected value is zero) or to compare different options in a decision.",
-                "Discussions should connect mathematical results to real-life implications (e.g., risk, utility, long-term gain or loss) using real-world scenarios like games of chance, insurance, investments, contests, or GPA."
-              ],
-              "limitations": [
-                "Focus should remain on discrete outcomes and probabilities (e.g., games, payouts, lottery scenarios).",
-                "No calculus or integration required for expected value of continuous distributions."
               ],
               "found": true,
               "sharedSpans": []
